@@ -50,7 +50,20 @@ try{
    for(const width of widths){
     await page.setViewportSize({width,height:900});
     const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,cards:document.querySelectorAll('#main .ops-card').length,cardOverflow:[...document.querySelectorAll('#main .ops-card')].filter(e=>e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX==='visible').map(e=>e.textContent?.slice(0,80))}));
+    if(metrics.overflow>1){
+     const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{
+       const r=e.getBoundingClientRect();
+       if(r.right<=document.documentElement.clientWidth+1&&r.left>=-1)return false;
+       for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){if(/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)){const b=a.getBoundingClientRect();if(b.left>=-1&&b.right<=document.documentElement.clientWidth+1)return false;}}
+       return r.width>0&&r.height>0;
+     }).slice(0,12).map(e=>({tag:e.tagName,classes:typeof e.className==='string'?e.className:'svg',left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right),text:e.textContent?.slice(0,60)})));
+     console.log('Overflow diagnostics',p,palette,mode,width,JSON.stringify(offenders));
+    }
     check(metrics.overflow<=1,'Page overflow '+p+' '+palette+' '+mode+' '+width+' '+metrics.overflow);
+    if(p.startsWith('/blog/')&&width===360){
+     const codePanels=await page.locator('figure.ops-card-technical pre').evaluateAll(nodes=>nodes.map(e=>({width:e.clientWidth,content:e.scrollWidth,overflow:getComputedStyle(e).overflowX,keyboard:e.tabIndex})));
+     check(codePanels.every(x=>x.width>0&&x.width<=width&&x.overflow==='auto'&&x.keyboard===0),'Code panel not locally scrollable or keyboard reachable '+p+' '+palette+' '+mode);
+    }
     check(metrics.cardOverflow.length===0,'Card overflow '+p+' '+palette+' '+mode+' '+width+' '+metrics.cardOverflow.join('|'));
     check(metrics.cards>0,'No migrated cards '+p);
     report.responsive.push({route:p,palette,mode,width,...metrics});

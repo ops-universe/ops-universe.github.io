@@ -24,7 +24,7 @@ function renderBlock(b: Block, i: number) {
       );
     case 'code':
       return (
-        <figure key={i} className="ops-card ops-card-technical my-6 overflow-hidden">
+        <figure key={i} className="ops-card ops-card-technical my-6 w-full min-w-0 max-w-full overflow-hidden">
           <figcaption className="flex items-center justify-between border-b border-line/70 bg-elevated/50 px-4 py-2 font-mono text-[11px] text-muted">
             <span>{b.lang}</span>
             <span className="flex gap-1.5" aria-hidden="true">
@@ -33,7 +33,7 @@ function renderBlock(b: Block, i: number) {
               <span className="h-2 w-2 rounded-full bg-line" />
             </span>
           </figcaption>
-          <pre className="max-w-full overflow-x-auto p-4 text-[13px] leading-relaxed text-ink/90">
+          <pre tabIndex={0} className="w-full min-w-0 max-w-full overflow-x-auto p-4 text-[13px] leading-relaxed text-ink/90">
             <code>{b.code}</code>
           </pre>
         </figure>
@@ -87,7 +87,7 @@ export function BlogPost() {
     .map((x) => x.p);
 
   return (
-    <article className="pb-10 pt-32 sm:pt-36">
+    <article className="min-w-0 max-w-full [overflow-wrap:anywhere] pb-10 pt-32 sm:pt-36">
       <header className="container max-w-4xl">
         <Reveal>
           <Link to="/blog" className="group inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-ink">
@@ -114,8 +114,8 @@ export function BlogPost() {
         </Reveal>
       </header>
 
-      <div className="container mt-14 grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="lg:order-none">
+      <div className="container mt-14 grid min-w-0 max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="min-w-0 lg:order-none">
           <nav aria-label="Table of contents" className="lg:sticky lg:top-28">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">On this page</p>
             <div className="relative mt-4 hidden h-px bg-line lg:block" aria-hidden="true">
@@ -141,9 +141,9 @@ export function BlogPost() {
           </nav>
         </aside>
 
-        <div className="prose-ou min-w-0 w-full max-w-[68ch] break-words text-[17px]">
+        <div className="prose-ou min-w-0 w-full max-w-[68ch] [overflow-wrap:anywhere] text-[17px]">
           {post.sections.map((s) => (
-            <section key={s.id} aria-labelledby={s.id}>
+            <section key={s.id} className="min-w-0 max-w-full" aria-labelledby={s.id}>
               <h2 id={s.id}>{s.heading}</h2>
               {s.blocks.map(renderBlock)}
             </section>
@@ -159,7 +159,7 @@ export function BlogPost() {
           <h2 id="related-title" className="text-display-md font-semibold text-ink">
             Related
           </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
             {related.map((p) => (
               <Link key={p.slug} to={`/blog/${p.slug}`} className="ops-card ops-card-interactive ops-card-lift group flex flex-col p-6">
                 <span className="font-mono text-xs text-muted">{p.tags.map((t) => `#${t}`).join(' ')}</span>
