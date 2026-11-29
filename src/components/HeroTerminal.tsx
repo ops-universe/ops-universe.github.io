@@ -67,8 +67,8 @@ export function HeroTerminal({ className }: { className?: string }) {
   const current = SCRIPT[shown];
 
   return (
-    <div className={cn('card overflow-hidden font-mono text-[12px] leading-relaxed sm:text-[13px]', className)}>
-      <div className="flex items-center gap-2 border-b border-line/80 bg-elevated/50 px-4 py-2.5">
+    <div className={cn('ops-card ops-card-technical overflow-hidden font-mono text-[12px] leading-relaxed sm:text-[13px]', className)}>
+      <div className="flex items-center gap-2 border-b border-line bg-elevated px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-danger/70" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-warn/70" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-accent/70" aria-hidden="true" />
@@ -76,7 +76,7 @@ export function HeroTerminal({ className }: { className?: string }) {
       </div>
       {/* Static transcript for assistive tech; the animated copy is hidden from it. */}
       <pre className="sr-only">{SCRIPT.map((l) => (l.kind === 'cmd' ? `$ ${l.text}` : l.text)).join('\n')}</pre>
-      <div aria-hidden="true" className="h-[268px] overflow-hidden px-4 py-4 sm:h-[288px]">
+      <div aria-hidden="true" className="h-[268px] overflow-y-auto px-4 py-4 sm:h-[288px]">
         {SCRIPT.slice(0, shown).map((l, i) => (
           <motion.div
             key={i}

@@ -24,14 +24,13 @@ function OrbitCard({ item, index, count, angle }: { item: OrbitItem; index: numb
   const top = useTransform(angle, (a) => `${50 + Math.sin(a + offset) * 15}%`);
   const depth = useTransform(angle, (a) => (Math.sin(a + offset) + 1) / 2);
   const scale = useTransform(depth, [0, 1], [0.72, 1.04]);
-  const opacity = useTransform(depth, [0, 0.35, 1], [0.35, 0.75, 1]);
+  const opacity = useTransform(depth, [0, 0.35, 1], [0.85, 0.95, 1]);
   const zIndex = useTransform(depth, (d) => (d > 0.45 ? 30 : 1));
-  const filter = useTransform(depth, (d) => `blur(${Math.max(0, (0.45 - d) * 6).toFixed(2)}px)`);
-
+  
   return (
     <motion.div className="absolute" style={{ left, top, zIndex }}>
       <div className="-translate-x-1/2 -translate-y-1/2 scale-[0.78] sm:scale-100">
-      <motion.div className="glass-card whitespace-nowrap rounded-2xl px-3 py-2.5 sm:px-3.5 sm:py-3" style={{ scale, opacity, filter }}>
+      <motion.div className="ops-card ops-card-compact whitespace-nowrap px-3 py-2.5 sm:px-3.5 sm:py-3" style={{ scale, opacity }}>
         <div className="flex items-center gap-2.5">
           <span className={cn('grid h-8 w-8 place-items-center rounded-xl', TONES[item.tone])}>
             <item.icon className="h-4 w-4" aria-hidden="true" />
