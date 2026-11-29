@@ -6,7 +6,7 @@ function DependencyLinks({ids}:{ids:string[]}) {
  return ids.length ? <ul className="mt-2 flex flex-wrap gap-2">{ids.map(id=><li key={id}><Link className="chip hover:underline focus-visible:ring-2 focus-visible:ring-accent" to={'/projects?open='+encodeURIComponent(itemName(id))}>{itemName(id)}</Link></li>)}</ul> : <p className="mt-2 text-xs text-muted">None specified</p>;
 }
 export function CatalogDetails({ product:p }:{product:CatalogProduct}) {
- const usedBy=catalog.products.filter(x=>x.dependencies.mandatory.includes(p.id)).map(x=>x.id);
+ const usedBy=catalog.products.filter(x=>x.dependencies.mandatory.some(id=>id===p.id)).map(x=>x.id);
  return <div className="space-y-6" data-catalog-detail={p.id}>
    <section aria-label="Product availability" className="rounded-xl border border-line bg-elevated/40 p-4">
     <p className="font-semibold text-ink">{p.availability} · {p.maturity}</p>
