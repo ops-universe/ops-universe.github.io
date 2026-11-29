@@ -38,3 +38,20 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify catalog browser behavior and accessibility
         run: node scripts/check-catalog-browser.mjs integration-ui
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3906eaa704235d6dfa796cb3004b617fdba1a892
+          path: card-baseline
+          persist-credentials: false
+      - name: Build pinned card baseline
+        working-directory: card-baseline
+        run: npm ci && npm run build
+      - name: Verify site-wide card content and responsive acceptance
+        run: node scripts/check-card-browser.mjs integration-ui card-baseline
+      - name: Upload card comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ops-surface-card-evidence
+          path: card-evidence/
+          if-no-files-found: warn

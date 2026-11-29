@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+import {spawn} from 'node:child_process';
+import {readFileSync,mkdirSync,writeFileSync,readdirSync,statSync} from 'node:fs';
+const require=createRequire(resolve(process.argv[2],'package.json'));
+const {chromium}=require('playwright');
+const axe=require('@axe-core/playwright'),AxeBuilder=axe.default??axe.AxeBuilder??axe;
+const baseline=resolve(process.argv[3]),evidence=resolve('card-evidence');
+mkdirSync(evidence,{recursive:true});
+const widths=[360,768,1024,1440,1920],palettes=['aurora','graphite','forest'],modes=['dark','light'];
+const routes=[...readFileSync('public/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
+routes.push('/404');
+assert.equal(new Set(routes).size,10);
+const file=p=>p==='/'?'index.html':p.slice(1)+'.html';
+const data=JSON.parse(readFileSync('src/data/catalog.generated.json','utf8'));
+const server=(cwd,port)=>spawn(process.execPath,[resolve(cwd,'node_modules/vite/bin/vite.js'),'preview','--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd,stdio:'inherit'});
+const servers=[server(process.cwd(),4173),server(baseline,4174)];
+const report={baseline:'3906eaa704235d6dfa796cb3004b617fdba1a892',static:[],responsive:[],details:[],accessibility:[],screenshots:[],failures:[]};
+let browser;
+const check=(ok,message)=>{if(!ok)report.failures.push(message);};
+const wait=async port=>{for(let i=0;i<80;i++){try{if((await fetch('http://127.0.0.1:'+port+'/')).ok)return;}catch{}await new Promise(r=>setTimeout(r,200));}throw Error('preview unavailable '+port);};
+const snapshot=(html)=>{const doc=new DOMParser().parseFromString(html,'text/html'),main=doc.querySelector('#main');return {text:main?.textContent?.replace(/\s+/g,' ').trim(),headings:[...doc.querySelectorAll('h1,h2,h3,h4')].map(x=>[x.tagName,x.textContent?.replace(/\s+/g,' ').trim()]),links:[...doc.querySelectorAll('a[href]')].map(x=>[x.getAttribute('href'),x.textContent?.replace(/\s+/g,' ').trim(),x.getAttribute('aria-label')]),buttons:[...doc.querySelectorAll('button')].map(x=>[x.textContent?.replace(/\s+/g,' ').trim(),x.getAttribute('aria-label')]),seo:[...doc.querySelectorAll('title,meta[name=description],meta[name=robots],link[rel=canonical],meta[property^="og:"],meta[name^="twitter:"]')].map(x=>x.outerHTML)};};
+const sig=async page=>page.evaluate(()=>{const el=document.querySelector('[data-catalog-detail]');return {text:el?.textContent?.replace(/\s+/g,' ').trim(),links:[...el?.querySelectorAll('a[href]')??[]].map(x=>[x.getAttribute('href'),x.textContent?.trim()])};});
+const load=async(page,port,path)=>{await page.goto('http://127.0.0.1:'+port+path,{waitUntil:'domcontentloaded'});await page.locator('#main').waitFor();await page.waitForFunction(()=>document.documentElement.dataset.theme!==undefined);};
+const reveal=async page=>{await page.evaluate(()=>{document.querySelectorAll('#main [style*="opacity: 0"]').forEach(el=>{if(!el.closest('[aria-hidden=true]'))el.style.opacity='1';});});};
+const safe=p=>p==='/'?'home':p.slice(1).replaceAll('/','-');
+const axeScan=async(page,selector)=>{const res=await new AxeBuilder({page}).include(selector).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();return res.violations.map(x=>({id:x.id,count:x.nodes.length,examples:x.nodes.slice(0,3).map(n=>({target:n.target,summary:n.failureSummary}))}));};
+try{
+ await Promise.all([wait(4173),wait(4174)]);
+ browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',colorScheme:'dark'});
+ await context.route('**/*',route=>/^http:\/\/127\.0\.0\.1:(4173|4174)\//.test(route.request().url())?route.continue():route.abort());
+ const page=await context.newPage(),old=await context.newPage();
+ // Compare static page output with the same pinned data, not changing live counters.
+ for(const p of routes){
+  const before=await page.evaluate(snapshot,readFileSync(resolve(baseline,'dist',file(p)),'utf8'));
+  const after=await page.evaluate(snapshot,readFileSync(resolve('dist',file(p)),'utf8'));
+  for(const key of Object.keys(before))check(JSON.stringify(before[key])===JSON.stringify(after[key]),'Static '+key+' mismatch '+p);
+  report.static.push({route:p,match:JSON.stringify(before)===JSON.stringify(after)});
+ }
+ for(const palette of palettes)for(const mode of modes){
+  for(const tab of [page,old]){
+   await tab.goto('http://127.0.0.1:'+(tab===page?4173:4174)+'/');
+   await tab.evaluate(({palette,mode})=>{localStorage.setItem('ou-palette',palette);localStorage.setItem('ou-theme',mode);},{palette,mode});
+  }
+  for(const p of routes){
+   await Promise.all([load(page,4173,p),load(old,4174,p)]);
+   await page.waitForFunction(({palette,mode})=>document.documentElement.dataset.theme===mode&&document.documentElement.dataset.palette===palette,{palette,mode});
+   for(const width of widths){
+    await page.setViewportSize({width,height:900});
+    const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,cards:document.querySelectorAll('#main .ops-card').length,cardOverflow:[...document.querySelectorAll('#main .ops-card')].filter(e=>e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX==='visible').map(e=>e.textContent?.slice(0,80))}));
+    check(metrics.overflow<=1,'Page overflow '+p+' '+palette+' '+mode+' '+width+' '+metrics.overflow);
+    check(metrics.cardOverflow.length===0,'Card overflow '+p+' '+palette+' '+mode+' '+width+' '+metrics.cardOverflow.join('|'));
+    check(metrics.cards>0,'No migrated cards '+p);
+    report.responsive.push({route:p,palette,mode,width,...metrics});
+    if(palette==='aurora'&&mode==='dark'&&(width===360||width===1440)){
+     await old.setViewportSize({width,height:900});
+     await Promise.all([reveal(old),reveal(page)]);
+     const name=safe(p)+'-'+width;
+     await old.screenshot({path:resolve(evidence,'before-'+name+'.png'),fullPage:true,animations:'disabled'});
+     await page.screenshot({path:resolve(evidence,'after-'+name+'.png'),fullPage:true,animations:'disabled'});
+     report.screenshots.push(name);
+    }
+   }
+   // Compare against inherited accessibility issues; any new or increased rule is a regression.
+   await Promise.all([page.setViewportSize({width:1440,height:900}),old.setViewportSize({width:1440,height:900})]);
+   await Promise.all([reveal(page),reveal(old)]);
+   const before=await axeScan(old,'#main'),after=await axeScan(page,'#main');
+   for(const issue of after)check(issue.count<=(before.find(x=>x.id===issue.id)?.count??0),'Accessibility regression '+p+' '+palette+' '+mode+' '+issue.id+' '+issue.count);
+   report.accessibility.push({route:p,palette,mode,before,after});
+   console.log('Card route matrix',p,palette,mode,'five widths; axe',before.map(x=>x.id+':'+x.count).join(','),'->',after.map(x=>x.id+':'+x.count).join(','));
+  }
+ }
+ // All canonical detail states and link gates; compare each content signature.
+ await Promise.all([page.setViewportSize({width:390,height:900}),old.setViewportSize({width:390,height:900})]);
+ for(const p of data.products){
+  const path='/projects?open='+encodeURIComponent(p.name);
+  await Promise.all([load(page,4173,path),load(old,4174,path)]);
+  await Promise.all([page.locator('[data-catalog-detail="'+p.id+'"]').waitFor(),old.locator('[data-catalog-detail="'+p.id+'"]').waitFor()]);
+  const [before,after]=await Promise.all([sig(old),sig(page)]);
+  check(JSON.stringify(before)===JSON.stringify(after),'Detail content/links mismatch '+p.id);
+  const dialog=page.getByRole('dialog');
+  check(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Detail overflow '+p.id);
+  if(!p.repositoryUrl)check(await dialog.locator('a[href^="https://github.com/ops-universe/'+p.name+'"]').count()===0,'Restricted link '+p.id);
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+  report.details.push(p.id);
+ }
+ const assets=dir=>readdirSync(dir).filter(n=>/\.(js|css)$/.test(n)).reduce((sum,n)=>sum+statSync(resolve(dir,n)).size,0);
+ report.bundleBytes={before:assets(resolve(baseline,'dist/assets')),after:assets(resolve('dist/assets'))};
+ check(report.bundleBytes.after<=report.bundleBytes.before+30000,'Bundle growth >30KB uncompressed');
+ console.log('Card coverage:',report.static.length,'routes;',report.responsive.length,'responsive combinations;',report.details.length,'product states;',report.accessibility.length,'axe comparisons;',report.screenshots.length,'before/after pairs');
+ assert.equal(report.failures.length,0,report.failures.join('\n'));
+}finally{
+ writeFileSync(resolve(evidence,'report.json'),JSON.stringify(report,null,2));
+ if(browser)await browser.close();
+ for(const s of servers)s.kill('SIGTERM');
+}
