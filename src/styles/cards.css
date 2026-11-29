@@ -1,0 +1,31 @@
+/* Ops Surface: every color derives from the active existing palette. */
+@layer components {
+ .card,.ops-card {--card-surface:var(--surface);--card-radius:16px;--card-border:var(--line);--card-motion:180ms;min-width:0;border:1px solid rgb(var(--card-border));border-radius:var(--card-radius);background-color:rgb(var(--card-surface));box-shadow:0 1px 2px rgb(0 0 0 / .05),0 6px 20px -16px rgb(0 0 0 / .22);overflow-wrap:anywhere;backdrop-filter:none;}
+ .ops-card-compact{--card-radius:12px}
+ .ops-card-inset{--card-radius:12px;--card-surface:var(--elevated);box-shadow:none}
+ .ops-card-feature{--card-radius:16px}
+ .ops-card-metric{font-variant-numeric:tabular-nums;box-shadow:none}
+ .ops-card-technical{--card-surface:var(--bg);box-shadow:none}
+ .ops-card-callout{--card-surface:var(--elevated);box-shadow:none;border-inline-start:3px solid rgb(var(--accent))}
+ .ops-card-error{border-inline-start:3px solid rgb(var(--danger))}
+ .ops-card-overlay{box-shadow:0 12px 38px -18px rgb(0 0 0 / .32)}
+ .ops-card-interactive{transition:border-color 180ms ease,box-shadow 180ms ease,transform 180ms ease,background-color 180ms ease}
+ @media(hover:hover) and (pointer:fine){.ops-card-interactive:hover{border-color:rgb(var(--accent));box-shadow:0 8px 24px -15px rgb(0 0 0 / .32)}.ops-card-lift:hover{transform:translateY(-2px)}}
+ .ops-card-interactive:focus-visible,.ops-card-interactive:has(:focus-visible){outline:2px solid rgb(var(--ink));outline-offset:3px}
+ .ops-card-interactive[aria-pressed=true]{border-color:rgb(var(--accent));box-shadow:inset 0 0 0 1px rgb(var(--accent))}
+ .ops-card-interactive:active{transform:none}
+ .ops-card-row{min-width:0;border-radius:8px;transition:background-color 180ms ease}
+ .ops-card-row:hover,.ops-card-row:focus-visible{background-color:rgb(var(--elevated))}
+ .ops-card-header{min-width:0}
+ .ops-card-title{font-weight:600;overflow-wrap:anywhere}
+ .ops-card-description{line-height:1.6;overflow-wrap:anywhere}
+ .ops-card-body{min-width:0;overflow-wrap:anywhere}
+ .ops-card-footer{border-top:1px solid rgb(var(--line))}
+ .ops-card-icon{flex-shrink:0;border-radius:10px}
+ .ops-card-status{line-height:1.45;overflow-wrap:anywhere}
+ .ops-card-loading{min-width:0}
+ .ops-card-loading .skeleton{animation:none;background:rgb(var(--elevated))}
+ .ops-card-empty{text-align:center;box-shadow:none}
+ .ops-card-media{min-width:0;max-width:100%}
+ @media(prefers-reduced-motion:reduce){.ops-card-interactive,.ops-card-row{transition:none}.ops-card-lift:hover{transform:none}}
+}

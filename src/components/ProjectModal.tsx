@@ -9,6 +9,7 @@ import { Markdown } from '@/lib/markdown';
 import { projectLanguage, projectSummary, projectTags, type Project } from '@/lib/projects';
 import { LanguageDot, StatusBadge } from './Badges';
 import { ProductMark } from './ProductMark';
+import { CardBody } from './ui/card';
 import { CatalogDetails } from './CatalogDetails';
 
 /** Accessible project detail dialog with README preview, stack, links and contribution guidance. */
@@ -113,9 +114,9 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
 
             <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
               <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_220px]">
-                <div className="min-w-0 space-y-7">
+                <CardBody className="min-w-0 space-y-7">
                   {project.meta.catalog ? <CatalogDetails product={project.meta.catalog}/> : <section>
-                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted/80">Highlights</h3>
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Highlights</h3>
                     <ul className="prose-ou mt-3 text-sm">
                       {project.meta.highlights.map((h) => (
                         <li key={h}>{h}</li>
@@ -125,10 +126,10 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
 
                   {repo && (
                     <section>
-                      <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted/80">
+                      <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">
                         <BookOpenText className="h-3.5 w-3.5" aria-hidden="true" /> README on {repo.default_branch}
                       </h3>
-                      <div className="prose-ou mt-3 rounded-xl border border-line/70 bg-bg/40 p-4 text-sm [&_p]:my-3">
+                      <div className="prose-ou ops-card ops-card-technical mt-3 p-4 text-sm [&_p]:my-3">
                         {readme.status === 'loading' || readme.status === 'idle' ? (
                           <div className="space-y-2" role="status" aria-label="Loading README">
                             <div className="skeleton h-4 w-1/2" />
@@ -146,7 +147,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                     </section>
                   )}
 
-                  <section className="rounded-xl border border-accent/25 bg-accent/5 p-4">
+                  <section className="ops-card ops-card-callout p-4">
                     <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-accent">How to contribute</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink/85">{project.meta.contribute}</p>
                   </section>
@@ -155,7 +156,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                     <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     Summary sourced from {project.meta.source}.
                   </p>
-                </div>
+                </CardBody>
 
                 <aside className="space-y-5 text-sm">
                   {repo && (
@@ -164,14 +165,14 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                         { k: 'Stars', v: repo.stargazers_count, I: Star },
                         { k: 'Forks', v: repo.forks_count, I: GitFork },
                       ].map(({ k, v, I }) => (
-                        <div key={k} className="rounded-xl border border-line/70 bg-elevated/40 px-3 py-2.5">
+                        <div key={k} className="ops-card ops-card-metric ops-card-inset px-3 py-2.5">
                           <dt className="flex items-center gap-1.5 text-xs text-muted">
                             <I className="h-3.5 w-3.5" aria-hidden="true" /> {k}
                           </dt>
                           <dd className="mt-1 font-mono text-lg text-ink">{v}</dd>
                         </div>
                       ))}
-                      <div className="col-span-2 rounded-xl border border-line/70 bg-elevated/40 px-3 py-2.5 lg:col-span-1">
+                      <div className="col-span-2 ops-card ops-card-metric ops-card-inset px-3 py-2.5 lg:col-span-1">
                         <dt className="text-xs text-muted">Last push</dt>
                         <dd className="mt-1 font-mono text-ink">{formatDate(repo.pushed_at)}</dd>
                       </div>
@@ -179,7 +180,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                   )}
                   {(project.meta.stack.length > 0 || projectLanguage(project)) && (
                     <div>
-                      <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted/80">Stack</h3>
+                      <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Stack</h3>
                       <ul className="mt-2.5 flex flex-wrap gap-1.5">
                         {projectLanguage(project) && (
                           <li className="chip">
@@ -195,7 +196,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                     </div>
                   )}
                   <div>
-                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted/80">Topics</h3>
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Topics</h3>
                     <ul className="mt-2.5 flex flex-wrap gap-1.5">
                       {projectTags(project).map((t) => (
                         <li key={t} className="chip">

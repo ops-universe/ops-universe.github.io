@@ -194,15 +194,15 @@ function WhatWeBuild() {
               <motion.li key={p.title} variants={staggerItem}>
                 <Link
                   to={`/projects?open=${encodeURIComponent(p.repo)}`}
-                  className="group flex items-start gap-4 rounded-2xl border border-transparent p-3.5 transition-colors hover:border-line hover:bg-surface/70"
+                  className="ops-card ops-card-compact ops-card-interactive group flex items-start gap-4 p-4"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-elevated/70 text-accent transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                  <span className="ops-card-icon grid h-10 w-10 shrink-0 place-items-center border border-line bg-elevated text-ink">
                     <p.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="font-semibold text-ink">{p.title}</span>
-                      <span className="font-mono text-[11px] text-muted/70">0{i + 1}</span>
+                      <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
                     </span>
                     <span className="mt-1 block text-sm leading-relaxed text-muted">{p.body}</span>
                     <span className="mt-2 inline-flex items-center gap-1 font-mono text-xs text-accent">
@@ -225,19 +225,19 @@ function Principles() {
   return (
     <section className="container py-12 sm:py-20" aria-labelledby="principles-title">
       <Reveal>
-        <div className="deep-panel relative grid overflow-hidden rounded-[32px] p-7 sm:p-12 lg:grid-cols-[0.95fr_1.05fr] lg:p-16">
+        <div className="ops-card ops-card-feature relative grid overflow-hidden p-7 sm:p-12 lg:grid-cols-[0.95fr_1.05fr] lg:p-16">
           <div className="relative z-10">
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/60">Core values</p>
-            <h2 id="principles-title" className="mt-4 text-display-lg font-bold text-white">
-              Four principles, <span className="font-accent font-normal text-[1.08em] text-[rgb(var(--glow-2))]">built in.</span>
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">Core values</p>
+            <h2 id="principles-title" className="mt-4 text-display-lg font-bold text-ink">
+              Four principles, <span className="font-accent font-normal text-[1.08em] text-ink">built in.</span>
             </h2>
             <ol className="mt-8 space-y-5">
               {principles.map((p, i) => (
                 <li key={p.title} className="flex gap-4">
-                  <span className="mt-0.5 font-mono text-xs text-white/40">0{i + 1}</span>
+                  <span className="mt-0.5 font-mono text-xs text-muted">0{i + 1}</span>
                   <span>
-                    <span className="block font-semibold text-white">{p.title}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-white/65">{p.body}</span>
+                    <span className="block font-semibold text-ink">{p.title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">{p.body}</span>
                   </span>
                 </li>
               ))}
@@ -299,7 +299,7 @@ function Stats() {
       {!stats ? (
         <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" role="status" aria-label="Loading statistics">
           {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="card h-[126px] p-5">
+            <div key={i} className="ops-card ops-card-metric ops-card-loading min-h-[126px] p-4">
               <div className="skeleton h-4 w-20" />
               <div className="skeleton mt-5 h-8 w-12" />
             </div>
@@ -330,8 +330,8 @@ function TrustBoundary() {
   ];
   return (
     <section id="pattern" className="container scroll-mt-28 py-20" aria-labelledby="trust-title">
-      <div className="card relative overflow-hidden p-6 sm:p-10 lg:p-14">
-        <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="ops-card ops-card-feature relative overflow-hidden p-4 sm:p-10 lg:p-14">
+        <div className="bg-grid absolute inset-0 opacity-10" aria-hidden="true" />
         <div className="relative grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading eyebrow="The pattern" title={<span id="trust-title">Risk comes from policy, not from the request.</span>}>
@@ -341,16 +341,16 @@ function TrustBoundary() {
             <Reveal delay={0.1}>
               <div className="mt-8 font-mono text-xs sm:text-sm">
                 <div className="grid grid-cols-[1fr_auto_1fr_auto_auto] items-center gap-x-2 gap-y-3 sm:gap-x-3">
-                  <span className="text-[10px] uppercase tracking-widest text-muted/70">action</span>
+                  <span className="text-[10px] uppercase tracking-widest text-muted">action</span>
                   <span />
-                  <span className="text-[10px] uppercase tracking-widest text-muted/70">trusted risk</span>
+                  <span className="text-[10px] uppercase tracking-widest text-muted">trusted risk</span>
                   <span />
-                  <span className="text-[10px] uppercase tracking-widest text-muted/70">decision</span>
+                  <span className="text-[10px] uppercase tracking-widest text-muted">decision</span>
                   {rows.map((r, i) => (
                     <motion.div key={r.name} className="contents" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.15 }}>
-                      <span className="rounded-lg border border-line bg-elevated/60 px-3 py-2 text-ink">{r.name}</span>
+                      <span className="ops-card ops-card-inset px-2 py-2 text-ink">{r.name}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-                      <span className="truncate rounded-lg border border-line bg-elevated/60 px-3 py-2 text-muted">{r.risk}</span>
+                      <span className="break-words ops-card ops-card-inset px-2 py-2 text-muted">{r.risk}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
                       <span className={`rounded-lg border px-3 py-2 text-center ${r.cls}`}>{r.decision}</span>
                     </motion.div>
@@ -401,7 +401,7 @@ function CallToAction() {
   return (
     <section className="container py-20" aria-labelledby="cta-title">
       <Reveal>
-        <div className="glass-card relative h-[640px] overflow-hidden rounded-[36px] sm:h-[700px]">
+        <div className="ops-card ops-card-feature relative h-[640px] overflow-hidden sm:h-[700px]">
           <div className="bg-grid mask-radial absolute inset-0" aria-hidden="true" />
           <div className="absolute left-1/2 top-[18%] h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-glow-1/25 blur-[100px]" aria-hidden="true" />
           <PhysicsDrop specs={DROP} />

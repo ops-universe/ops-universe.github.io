@@ -140,7 +140,7 @@ function ContactForm() {
 
   if (status === 'ready') {
     return (
-      <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="card flex flex-col items-center p-8 text-center sm:p-12" role="status" aria-live="polite">
+      <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="ops-card ops-card-feature flex flex-col items-center p-8 text-center sm:p-12" role="status" aria-live="polite">
         <motion.span initial={{ scale: 0, rotate: -45 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.1 }} className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/15 text-accent">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </motion.span>
@@ -162,8 +162,8 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card space-y-5 p-6 sm:p-8" aria-describedby={`${uid}-about`}>
-      <p id={`${uid}-about`} className="rounded-xl border border-line/70 bg-elevated/40 p-3 text-xs leading-relaxed text-muted">
+    <form onSubmit={onSubmit} noValidate className="ops-card space-y-5 p-6 sm:p-8" aria-describedby={`${uid}-about`}>
+      <p id={`${uid}-about`} className="ops-card ops-card-inset p-3 text-xs leading-relaxed text-muted">
         This site has no backend and stores nothing. Submitting builds a pre-filled <strong className="text-ink">public</strong> GitHub issue you can review before
         posting. Don't include secrets or private data.
       </p>
@@ -203,7 +203,7 @@ function ContactForm() {
       <AnimatePresence initial={false}>
         {values.topic === 'security' && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-            <div className="flex gap-3 rounded-xl border border-danger/40 bg-danger/10 p-4 text-sm text-ink">
+            <div className="flex gap-3 ops-card ops-card-error p-4 text-sm text-ink">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden="true" />
               <p>
                 Report vulnerabilities privately via GitHub private vulnerability reporting where available. See the{' '}
@@ -265,7 +265,7 @@ function ContactForm() {
 
       <AnimatePresence>
         {status === 'error' && (
-          <motion.p role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-start gap-2 rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-ink">
+          <motion.p role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-start gap-2 ops-card ops-card-error p-3 text-sm text-ink">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
             Your message is too long to pre-fill on GitHub. Shorten it, or open a blank issue and paste it there.
           </motion.p>
@@ -314,9 +314,9 @@ export function Contact() {
                   href={c.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="card group flex flex-col p-5 transition-colors hover:border-accent/50"
+                  className="ops-card ops-card-interactive ops-card-lift group flex flex-col p-5"
                 >
-                  <c.icon className="h-5 w-5 text-accent transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <c.icon className="ops-card-icon h-5 w-5 text-ink" aria-hidden="true" />
                   <span className="mt-4 font-semibold text-ink">{c.title}</span>
                   <span className="mt-1 flex-1 text-sm text-muted">{c.body}</span>
                   <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs text-accent">
@@ -350,8 +350,8 @@ export function Contact() {
         </SectionHeading>
         <Stagger as="ol" className="mt-10 grid gap-4 md:grid-cols-3">
           {contributeSteps.map((s, i) => (
-            <motion.li key={s.title} variants={staggerItem} className="card relative p-6">
-              <span className="font-mono text-5xl font-semibold text-line" aria-hidden="true">
+            <motion.li key={s.title} variants={staggerItem} className="ops-card relative p-6">
+              <span className="font-mono text-5xl font-semibold text-muted" aria-hidden="true">
                 0{i + 1}
               </span>
               <s.icon className="absolute right-6 top-6 h-5 w-5 text-accent" aria-hidden="true" />
@@ -361,12 +361,12 @@ export function Contact() {
           ))}
         </Stagger>
         <Reveal className="mt-6">
-          <pre className="card overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-muted">
+          <pre className="ops-card ops-card-technical overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-muted">
             <code>
               <span className="text-accent">$</span> git clone https://github.com/ops-universe/ops-template && cd ops-template{'\n'}
               <span className="text-accent">$</span> git switch -c fix/short-description{'\n'}
               <span className="text-accent">$</span> npm ci && npm test{'\n'}
-              <span className="text-muted/70"># commit focused changes with tests, then open a pull request</span>
+              <span className="text-muted"># commit focused changes with tests, then open a pull request</span>
             </code>
           </pre>
         </Reveal>
@@ -374,7 +374,7 @@ export function Contact() {
 
       <section className="container pb-10" aria-labelledby="support-title">
         <Reveal>
-          <div className="card flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="ops-card ops-card-feature flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <h2 id="support-title" className="text-xl font-semibold text-ink">
                 Support the work

@@ -1,3 +1,4 @@
+@import './cards.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -177,9 +178,6 @@
     @apply border border-line/70 bg-surface/60 backdrop-blur-xl;
   }
 
-  .card {
-    @apply rounded-2xl border border-line/80 bg-surface/70 shadow-card backdrop-blur-sm;
-  }
 
   .eyebrow {
     @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent;
@@ -299,7 +297,7 @@
     mask-composite: exclude;
     opacity: 0;
     transition: opacity 0.4s ease;
-    animation: spin-angle 4s linear infinite;
+    animation: none;
   }
   .glow-border:hover::before,
   .glow-border:focus-within::before {

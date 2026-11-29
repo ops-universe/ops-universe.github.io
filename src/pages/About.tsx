@@ -25,7 +25,7 @@ function Contributors() {
       </SectionHeading>
       <div className="mt-10 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
-          <article className="card flex h-full flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+          <article className="ops-card ops-card-feature flex h-full flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
             <img
               src="https://github.com/AnkitParekh007.png?size=192"
               alt=""
@@ -38,7 +38,7 @@ function Contributors() {
               <p className="eyebrow">Founder · Maintainer</p>
               <h3 className="mt-2 text-2xl font-semibold text-ink">Ankit Parekh</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">Approves merges and sets the standards. Reach out through GitHub issues on any repository.</p>
-              <a href={site.links.maintainer} target="_blank" rel="noreferrer noopener" className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline">
+              <a href={site.links.maintainer} target="_blank" rel="noreferrer noopener" className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-accent underline underline-offset-2">
                 <Github className="h-3.5 w-3.5" aria-hidden="true" /> @AnkitParekh007
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
@@ -46,8 +46,8 @@ function Contributors() {
           </article>
         </Reveal>
         <Reveal delay={0.08}>
-          <div className="card h-full p-6 sm:p-8">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted/80">Contributors</h3>
+          <div className="ops-card flex h-full flex-col p-6 sm:p-8">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Contributors</h3>
             {loading ? (
               <div className="mt-5 flex gap-3" role="status" aria-label="Loading contributors">
                 {Array.from({ length: 4 }, (_, i) => (
@@ -58,7 +58,7 @@ function Contributors() {
               <ul className="mt-5 flex flex-wrap gap-3">
                 {list.map((c) => (
                   <li key={c.login}>
-                    <a href={c.html_url} target="_blank" rel="noreferrer noopener" className="group flex items-center gap-3 rounded-xl border border-line bg-elevated/40 py-2 pl-2 pr-4 transition-colors hover:border-accent/50">
+                    <a href={c.html_url} target="_blank" rel="noreferrer noopener" className="ops-card ops-card-compact ops-card-interactive group flex items-center gap-3 py-2 pl-2 pr-4">
                       <img src={`${c.avatar_url}&s=80`} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 rounded-full" />
                       <span>
                         <span className="block text-sm text-ink">@{c.login}</span>
@@ -71,7 +71,7 @@ function Contributors() {
             ) : (
               <p className="mt-5 text-sm leading-relaxed text-muted">
                 No contributor data is available yet — repositories with only an initial commit may not report contributors.{' '}
-                <a href={site.links.contributing} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+                <a href={site.links.contributing} target="_blank" rel="noreferrer noopener" className="text-accent underline underline-offset-2">
                   Be the first.
                 </a>
               </p>
@@ -100,14 +100,14 @@ export function About() {
           </SectionHeading>
           <Reveal delay={0.1}>
             <dl className="grid gap-4 sm:grid-cols-2">
-              <div className="card p-6">
+              <div className="ops-card p-6">
                 <dt className="eyebrow">Mission</dt>
                 <dd className="mt-3 text-sm leading-relaxed text-ink/85">
                   Give teams reusable, inspectable building blocks for automation that is authorized explicitly, tested on its failure paths and documented end to
                   end.
                 </dd>
               </div>
-              <div className="card p-6">
+              <div className="ops-card p-6">
                 <dt className="eyebrow">Vision</dt>
                 <dd className="mt-3 text-sm leading-relaxed text-ink/85">
                   An ecosystem where every project ships with its threat model, rollback plan and release evidence — so confidence is earned, not claimed.
@@ -122,8 +122,8 @@ export function About() {
         <SectionHeading eyebrow="Core values" title={<span id="values-title">Four principles, stated in the org profile.</span>} />
         <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p) => (
-            <motion.article key={p.title} variants={staggerItem} className="card group p-6 transition-colors hover:border-accent/40">
-              <p.icon className="h-6 w-6 text-accent transition-transform duration-300 group-hover:-translate-y-1" aria-hidden="true" />
+            <motion.article key={p.title} variants={staggerItem} className="ops-card group p-5">
+              <p.icon className="ops-card-icon h-6 w-6 text-ink" aria-hidden="true" />
               <h3 className="mt-5 text-lg font-semibold text-ink">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
             </motion.article>
@@ -135,14 +135,14 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <SectionHeading eyebrow="Engineering principles" title={<span id="practice-title">Written down, then enforced.</span>}>
             Quoted from{' '}
-            <a href={site.links.standards} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+            <a href={site.links.standards} target="_blank" rel="noreferrer noopener" className="text-accent underline underline-offset-2">
               ops-standards
             </a>
             . Every project is held to the same rules and stays a Developer Preview until its release gates are verified.
           </SectionHeading>
           <Stagger as="ul" className="grid gap-3">
             {practices.map((p) => (
-              <motion.li key={p} variants={staggerItem} className="card flex items-start gap-4 p-4 sm:p-5">
+              <motion.li key={p} variants={staggerItem} className="ops-card ops-card-compact flex items-start gap-4 p-4 sm:p-5">
                 <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
@@ -189,7 +189,7 @@ export function About() {
 
       <section className="container py-20" aria-labelledby="community-title">
         <Reveal>
-          <div className="card grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="ops-card ops-card-feature grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="eyebrow">Community</p>
               <h2 id="community-title" className="mt-3 text-display-md font-semibold text-ink">

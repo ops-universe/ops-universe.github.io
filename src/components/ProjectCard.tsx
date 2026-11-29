@@ -1,7 +1,5 @@
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionStyle } from 'framer-motion';
+import { motion, type MotionStyle } from 'framer-motion';
 import { ArrowUpRight, Clock, GitFork, Star } from 'lucide-react';
-import type { PointerEvent } from 'react';
-import { useFinePointer } from '@/hooks/useMediaQuery';
 import { projectAccent } from '@/lib/projectIdentity';
 import { cn } from '@/lib/cn';
 import { timeAgo } from '@/lib/format';
@@ -20,26 +18,6 @@ interface Props {
 export function ProjectCard({ project, onOpen, className }: Props) {
   const { meta, repo } = project;
   const colors = projectAccent(meta.name);
-  const tiltEnabled = useFinePointer() && !useReducedMotion();
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const rx = useSpring(useTransform(py, [0, 1], [5, -5]), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useTransform(px, [0, 1], [-5, 5]), { stiffness: 200, damping: 20 });
-  const sx = useTransform(px, (v) => `${v * 100}%`);
-  const sy = useTransform(py, (v) => `${v * 100}%`);
-  const spotlight = useMotionTemplate`radial-gradient(320px circle at ${sx} ${sy}, color-mix(in srgb, var(--project-dark-accent) 12%, transparent), transparent 70%)`;
-
-  const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (!tiltEnabled) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width);
-    py.set((e.clientY - r.top) / r.height);
-  };
-  const onLeave = () => {
-    px.set(0.5);
-    py.set(0.5);
-  };
-
   const language = projectLanguage(project);
   const tags = projectTags(project).slice(0, 4);
 
@@ -47,34 +25,28 @@ export function ProjectCard({ project, onOpen, className }: Props) {
     <motion.article
       variants={staggerItem}
       layout
-      className={cn('group [perspective:1000px]', className)}
+      className={cn('group', className)}
       style={{'--project-light-accent':colors.light,'--project-dark-accent':colors.dark} as MotionStyle & Record<`--${string}`, string>}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
     >
       <motion.div
-        style={tiltEnabled ? { rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' } : undefined}
-        whileHover={tiltEnabled ? { y: -6 } : { y: -3 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-        className="card project-identity glow-border relative flex h-full flex-col rounded-2xl p-5 transition-shadow duration-300 group-hover:shadow-glow sm:p-6"
+        className="ops-card ops-card-interactive project-identity relative flex h-full flex-col p-5 sm:p-6"
       >
-        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: spotlight }} />
 
         <div className="relative flex flex-wrap items-start justify-between gap-2">
           <StatusBadge status={meta.status} />
-          <span className="font-mono text-[11px] text-muted/80">{meta.category}</span>
+          <span className="font-mono text-[11px] text-muted">{meta.category}</span>
         </div>
 
         {meta.catalog && <div className="relative mt-5"><ProductMark product={meta.catalog}/></div>}
         <h3 className="relative mt-4 font-mono text-lg font-semibold tracking-tight text-ink">
           {/* Stretched button makes the whole card open the detail view. */}
           <button type="button" onClick={() => onOpen(meta.name)} className="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none [&:focus-visible]:after:ring-2 [&:focus-visible]:after:ring-accent">
-            <span className="block text-[11px] font-normal text-muted/70">ops-universe /</span>
+            <span className="block text-[11px] font-normal text-muted">ops-universe /</span>
             <span className="break-all">{meta.name}</span>
           </button>
         </h3>
         {meta.catalog && <p className="relative mt-1 text-sm font-semibold text-ink">{meta.catalog.tagline}</p>}
-        <p className="relative mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{projectSummary(project)}</p>
+        <p className="relative mt-2.5 text-sm leading-relaxed text-muted">{projectSummary(project)}</p>
 
         <ul className="relative mt-4 flex flex-wrap gap-1.5" aria-label="Topics">
           {tags.map((t) => (
@@ -84,7 +56,7 @@ export function ProjectCard({ project, onOpen, className }: Props) {
           ))}
         </ul>
 
-        <div className="relative mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line/60 pt-4 text-xs text-muted">
+        <div className="relative mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 ops-card-footer pt-4 text-xs text-muted">
           {language && <LanguageDot language={language} />}
           {repo ? (
             <>
@@ -121,7 +93,7 @@ export function ProjectCard({ project, onOpen, className }: Props) {
 
 export function ProjectCardSkeleton() {
   return (
-    <div className="card flex h-[264px] flex-col p-6" aria-hidden="true">
+    <div className="ops-card ops-card-loading flex min-h-[264px] flex-col p-6" aria-hidden="true">
       <div className="flex justify-between">
         <div className="skeleton h-6 w-24 rounded-full" />
         <div className="skeleton h-4 w-16" />
