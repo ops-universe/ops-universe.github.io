@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BookOpenText, ExternalLink, GitFork, GitPullRequest, Github, Info, Scale, Star, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -15,18 +15,24 @@ import { CatalogDetails } from './CatalogDetails';
 export function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  const reduce = useReducedMotion();
+  const isOpen=Boolean(project);
+  useEffect(()=>{closeRef.current=onClose;},[onClose]);
   const repo = project?.repo;
   const readme = useAsync(project && repo ? `readme:${repo.name}` : null, () =>
     repo?.readme !== undefined && repo.readme !== null ? Promise.resolve(repo.readme) : fetchReadme(repo!.name),
   );
 
   useEffect(() => {
-    if (!project) return;
+    if (!isOpen) return;
     lastFocus.current = document.activeElement as HTMLElement | null;
+    const previousOverflow=document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const id = window.setTimeout(() => dialogRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(), 30);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') closeRef.current();
       if (e.key === 'Tab' && dialogRef.current) {
         const f = dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
         const first = f[0];
@@ -44,10 +50,11 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
     return () => {
       window.clearTimeout(id);
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-      lastFocus.current?.focus();
+      document.body.style.overflow = previousOverflow;
+      if(lastFocus.current?.isConnected)lastFocus.current.focus();else document.getElementById('main')?.focus();
     };
-  }, [project, onClose]);
+  }, [isOpen]);
+  useEffect(()=>{if(project?.meta.name){scrollRef.current?.scrollTo({top:0,behavior:'instant'});dialogRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus();}},[project?.meta.name]);
 
   // Portal to <body>: the animated route wrapper uses transforms, which would
   // otherwise trap this fixed-position overlay inside <main>.
@@ -57,7 +64,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
     <AnimatePresence>
       {project && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-bg/75 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[70] flex items-stretch justify-end bg-bg/75 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -68,13 +75,14 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-title"
-            className="card relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-b-none bg-surface sm:rounded-2xl"
-            initial={{ y: 40, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 30, opacity: 0, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+            data-product-drawer
+            className="relative flex h-[100dvh] w-full max-w-[850px] flex-col overflow-hidden border-l border-line bg-surface shadow-float"
+            initial={reduce?{opacity:0}:{x:'100%'}}
+            animate={{x:0,opacity:1}}
+            exit={reduce?{opacity:0}:{x:'100%'}}
+            transition={reduce?{duration:.1}:{type:'spring',stiffness:320,damping:34}}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line/70 p-5 sm:p-7">
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line p-4 sm:p-6">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge status={project.meta.status} />
@@ -85,7 +93,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                     </span>
                   )}
                 </div>
-                {project.meta.catalog && <div className="mt-3"><ProductMark product={project.meta.catalog}/></div>}
+                {project.meta.catalog && <div className="mt-3"><ProductMark product={project.meta.catalog} className="h-10 w-10"/></div>}
                 <h2 id="project-title" className="mt-3 break-words font-mono text-xl font-semibold text-ink sm:text-2xl">
                   {project.meta.name}
                 </h2>
@@ -103,8 +111,8 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
               </button>
             </div>
 
-            <div className="overflow-y-auto p-5 sm:p-7">
-              <div className="grid gap-6 md:grid-cols-[1fr_220px]">
+            <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_220px]">
                 <div className="min-w-0 space-y-7">
                   {project.meta.catalog ? <CatalogDetails product={project.meta.catalog}/> : <section>
                     <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted/80">Highlights</h3>
@@ -151,7 +159,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
 
                 <aside className="space-y-5 text-sm">
                   {repo && (
-                    <dl className="grid grid-cols-2 gap-2 md:grid-cols-1">
+                    <dl className="grid grid-cols-2 gap-2 lg:grid-cols-1">
                       {[
                         { k: 'Stars', v: repo.stargazers_count, I: Star },
                         { k: 'Forks', v: repo.forks_count, I: GitFork },
@@ -163,7 +171,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                           <dd className="mt-1 font-mono text-lg text-ink">{v}</dd>
                         </div>
                       ))}
-                      <div className="col-span-2 rounded-xl border border-line/70 bg-elevated/40 px-3 py-2.5 md:col-span-1">
+                      <div className="col-span-2 rounded-xl border border-line/70 bg-elevated/40 px-3 py-2.5 lg:col-span-1">
                         <dt className="text-xs text-muted">Last push</dt>
                         <dd className="mt-1 font-mono text-ink">{formatDate(repo.pushed_at)}</dd>
                       </div>
