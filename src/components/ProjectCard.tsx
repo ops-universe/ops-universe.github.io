@@ -8,6 +8,7 @@ import { timeAgo } from '@/lib/format';
 import { projectLanguage, projectSummary, projectTags, type Project } from '@/lib/projects';
 import { LanguageDot, StatusBadge } from './Badges';
 import { staggerItem } from './Reveal';
+import { ProductMark } from './ProductMark';
 
 interface Props {
   project: Project;
@@ -59,18 +60,20 @@ export function ProjectCard({ project, onOpen, className }: Props) {
       >
         <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: spotlight }} />
 
-        <div className="relative flex items-start justify-between gap-3">
+        <div className="relative flex flex-wrap items-start justify-between gap-2">
           <StatusBadge status={meta.status} />
           <span className="font-mono text-[11px] text-muted/80">{meta.category}</span>
         </div>
 
-        <h3 className="relative mt-5 font-mono text-lg font-semibold tracking-tight text-ink">
+        {meta.catalog && <div className="relative mt-5"><ProductMark product={meta.catalog}/></div>}
+        <h3 className="relative mt-4 font-mono text-lg font-semibold tracking-tight text-ink">
           {/* Stretched button makes the whole card open the detail view. */}
           <button type="button" onClick={() => onOpen(meta.name)} className="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none [&:focus-visible]:after:ring-2 [&:focus-visible]:after:ring-accent">
             <span className="block text-[11px] font-normal text-muted/70">ops-universe /</span>
             <span className="break-all">{meta.name}</span>
           </button>
         </h3>
+        {meta.catalog && <p className="relative mt-1 text-sm font-semibold text-ink">{meta.catalog.tagline}</p>}
         <p className="relative mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{projectSummary(project)}</p>
 
         <ul className="relative mt-4 flex flex-wrap gap-1.5" aria-label="Topics">
@@ -99,8 +102,9 @@ export function ProjectCard({ project, onOpen, className }: Props) {
               </span>
             </>
           ) : (
-            <span className="font-mono">No repository yet</span>
+            <span className="font-mono">{meta.catalog?.availability ?? "Repository metadata unavailable"}</span>
           )}
+          {meta.catalog && repo && <span className="font-mono">{meta.catalog.availability}</span>}
           {meta.website && (
             <a href={meta.website} className="relative z-10 inline-flex items-center gap-1 text-accent hover:underline" aria-label={`Open ${meta.name} website`}>
               Website <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

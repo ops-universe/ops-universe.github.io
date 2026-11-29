@@ -1,4 +1,5 @@
-// Generated from ops-ui commit b0be9d8b5112ebfc716490a2aa607c6d31380399; sync on reviewed updates.
+import {catalogById} from '@/data/projects';
+// Non-product palette defaults. Product colors are registry-derived.
 type Accent = {light:string;dark:string};
 export const projectAccents: Record<string, Accent> & {universe: Accent} = {
   "universe": {
@@ -17,49 +18,9 @@ export const projectAccents: Record<string, Accent> & {universe: Accent} = {
     "light": "#a04412",
     "dark": "#ffba78"
   },
-  "evalops": {
-    "light": "#2055ad",
-    "dark": "#8dbbff"
-  },
-  "guardops": {
-    "light": "#a82d49",
-    "dark": "#ffa0b4"
-  },
-  "deployops": {
-    "light": "#087365",
-    "dark": "#70e7d0"
-  },
-  "dataops": {
-    "light": "#805700",
-    "dark": "#f7cf64"
-  },
   "integrationops": {
     "light": "#087087",
     "dark": "#77d9ef"
-  },
-  "mcpops": {
-    "light": "#8034a0",
-    "dark": "#e8adff"
-  },
-  "workflowops": {
-    "light": "#4b6d12",
-    "dark": "#b9e66c"
-  },
-  "ragops": {
-    "light": "#236c52",
-    "dark": "#82e2b4"
-  },
-  "traceops": {
-    "light": "#385e78",
-    "dark": "#9dd3f5"
-  },
-  "documentops": {
-    "light": "#a34f27",
-    "dark": "#f5b08b"
-  },
-  "harnessops": {
-    "light": "#53546b",
-    "dark": "#c2c3e1"
   },
   "ops-template": {
     "light": "#425b85",
@@ -79,6 +40,7 @@ export const projectAccents: Record<string, Accent> & {universe: Accent} = {
   }
 };
 export function projectAccent(name:string): Accent {
-  const key = name.toLowerCase();
-  return (Object.hasOwn(projectAccents, key) ? projectAccents[key] : undefined) ?? projectAccents.universe;
+ const key=name.toLowerCase(),p=catalogById.get(key);
+ if(p)return {light:p.palette.lightAccent,dark:p.palette.darkAccent};
+ return (Object.hasOwn(projectAccents,key)?projectAccents[key]:undefined)??projectAccents.universe;
 }

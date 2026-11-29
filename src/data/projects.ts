@@ -1,17 +1,22 @@
+import catalogData from './catalog.generated.json';
+
 /**
- * Curated project metadata.
+ * Shared infrastructure metadata; product metadata is generated from the canonical registry.
  *
  * Live GitHub fields (stars, forks, language, dates) come from src/lib/github.ts.
  * The fields below are editorial and are sourced from each repository's README,
  * ROADMAP files as of the snapshot date. GitHub descriptions and
  * topics are not set on these repositories yet, so `summary` and `tags` fill that gap.
  */
-export type ProjectStatus = 'Foundation' | 'In review' | 'Planned';
-export type ProjectCategory = 'Governance' | 'Standards' | 'Starter' | 'UI' | 'Tooling' | 'Website' | 'AI operations';
+export type ProjectStatus = 'Foundation' | 'In review' | 'Planned' | 'Scaffolded' | 'In development' | 'Implemented' | 'Verified scoped complete' | 'Developer Preview' | 'Production ready';
+export type ProjectCategory = string;
+export type CatalogProduct = (typeof catalogData.products)[number];
+export const catalog = catalogData;
+export const catalogById = new Map(catalog.products.map(p => [p.id, p]));
 
 export interface ProjectMeta {
   name: string;
-  /** false for planned projects that have no repository yet */
+  /** True only for publicly available source. */
   hasRepo: boolean;
   status: ProjectStatus;
   category: ProjectCategory;
@@ -23,13 +28,14 @@ export interface ProjectMeta {
   /** Where the summary came from, shown in the detail view. */
   source: string;
   featured?: boolean;
+  catalog?: CatalogProduct;
   /** Canonical project documentation website; publish directory only after Pages checks. */
   website?: string;
   /** Open pull request carrying the initial implementation, if any. */
   pr?: number;
 }
 
-export const projects: ProjectMeta[] = [
+export const infrastructure: ProjectMeta[] = [
   {
     name: 'ops-template',
     hasRepo: true,
@@ -61,7 +67,7 @@ export const projects: ProjectMeta[] = [
     stack: ['Markdown', 'Checklists', 'Prompt contracts'],
     highlights: [
       'Release gates reported as verified / unverified / blocked / not applicable',
-      'Developer Preview until evidence supports stronger maturity',
+      'Evidence-based maturity and separate public release authorization',
       'Shared design tokens for light and dark themes',
       'Scaffolding acceptance checklist and GitHub setup checklist',
     ],
@@ -99,7 +105,7 @@ export const projects: ProjectMeta[] = [
     stack: ['React 18/19 (peer)', 'CSS custom properties'],
     highlights: [
       'Header, Hero, Card, Footer and native button / link controls',
-      '19 unique project palettes with light and dark semantic tokens',
+      '51 canonical product palettes with light and dark semantic tokens',
       'Search dialog, mobile navigation, TypeScript declarations and browser accessibility tests',
     ],
     contribute: 'Contribute focused changes and run unit, type, browser and accessibility checks.',
@@ -139,193 +145,14 @@ export const projects: ProjectMeta[] = [
     contribute: 'Open issues here for organization-wide questions or proposals.',
     source: 'profile/README.md, CONTRIBUTING.md, SECURITY.md on main',
   },
-  {
-    "name": "evalOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Local-first evaluation engineering for LLM applications, retrieval systems and agents.",
-    "tags": [
-      "evaluation",
-      "regression",
-      "quality-gates"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Versioned datasets and deterministic metrics",
-      "Suite-compatible regression comparisons and absolute gates",
-      "Offline RAG and agent trace evaluation"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "evalOps/README.md on main",
-    "website": "https://ops-universe.github.io/evalOps/",
-    "featured": true
-  },
-  {
-    "name": "guardOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Local-first deterministic authorization and governance for AI agent tool requests.",
-    "tags": [
-      "governance",
-      "authorization",
-      "approval"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Deterministic policy and structured arguments",
-      "Allow, deny and simulated review lifecycle",
-      "Trusted-local audit persistence and host enforcement"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "guardOps/README.md on main",
-    "website": "https://ops-universe.github.io/guardOps/",
-    "featured": true
-  },
-  {
-    "name": "ragOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Offline retrieval-augmented generation engineering toolkit for inspecting retrieval, context and citations.",
-    "tags": [
-      "retrieval",
-      "grounding",
-      "citations"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Local ingestion, chunking and lexical retrieval",
-      "Deterministic offline embedding experiments",
-      "Access-filtered context and corpus-relative citations"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "ragOps/README.md on main",
-    "website": "https://ops-universe.github.io/ragOps/",
-    "featured": true
-  },
-  {
-    "name": "traceOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Local-first AI observability toolkit for tracing, metrics, storage and diagnostics.",
-    "tags": [
-      "observability",
-      "tracing",
-      "diagnostics"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Versioned trace and span contracts",
-      "Nested instrumentation and local metrics",
-      "Explicit retention and redacted synthetic dashboard"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "traceOps/README.md on main",
-    "website": "https://ops-universe.github.io/traceOps/",
-    "featured": true
-  },
-  {
-    "name": "mcpOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Offline-first Model Context Protocol inspection, governance and testing toolkit.",
-    "tags": [
-      "mcp",
-      "tools",
-      "governance"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Pinned protocol inspection and explicit inventory",
-      "Bounded schemas and simulated approvals",
-      "Scoped synthetic in-process SDK interoperability"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "mcpOps/README.md on main",
-    "website": "https://ops-universe.github.io/mcpOps/",
-    "featured": true
-  },
-  {
-    "name": "workflowOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Local-first governed workflow execution with deterministic DAGs, checkpointing and simulated effects.",
-    "tags": [
-      "workflows",
-      "checkpoints",
-      "governance"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Deterministic DAG validation",
-      "Bounded retries, checkpoint and conservative resume",
-      "Scoped approval and offline simulation"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "workflowOps/README.md on main",
-    "website": "https://ops-universe.github.io/workflowOps/",
-    "featured": true
-  },
-  {
-    "name": "dataOps",
-    "hasRepo": true,
-    "status": "Foundation",
-    "category": "AI operations",
-    "summary": "Local read-only dataset profiling, quality, governance and regression analysis.",
-    "tags": [
-      "data-quality",
-      "profiling",
-      "regression"
-    ],
-    "stack": [
-      "Node.js 22+",
-      "React + Vite (dashboard)"
-    ],
-    "highlights": [
-      "Bounded CSV, JSON and JSONL ingestion",
-      "Deterministic quality contracts and profiling",
-      "Split overlap, fingerprints and regression comparison"
-    ],
-    "contribute": "Read the source documentation and threat model; submit focused changes with synthetic evidence. Public product release remains deferred.",
-    "source": "dataOps/README.md on main",
-    "website": "https://ops-universe.github.io/dataOps/",
-    "featured": true
-  },
-  {
-    name: 'deployOps',
-    hasRepo: false,
-    status: 'Planned',
-    category: 'AI operations',
-    summary: 'Enterprise AI deployment workbench.',
-    tags: ['deployment', 'fde', 'planned'],
-    stack: [],
-    highlights: ['Listed as planned in the ecosystem directory. No repository yet.'],
-    contribute: 'Share requirements or use cases in an issue on the .github repository.',
-    source: 'Project directory data in ops-universe.github.io PR #1',
-  },
 ];
 
-export const projectByName = (name: string) => projects.find((p) => p.name === name);
+export const products: ProjectMeta[] = catalog.products.map(p => ({
+  name: p.name, hasRepo: p.repositoryUrl !== null, status: p.maturity as ProjectStatus, category: p.category,
+  summary: p.description, tags: [p.priority, ...p.dependencies.mandatory.map(id => catalogById.get(id)?.name ?? id)], stack: [], highlights: p.scope,
+  contribute: p.repositoryUrl ? 'Review the documented scoped implementation and open focused PRs with synthetic evidence.' : 'Product source is not publicly available. Share requirements through the organization issue tracker.',
+  source: 'Canonical ops-standards product catalog · ' + catalog.catalogCommit.slice(0,8),
+  featured: p.maturity === 'Verified scoped complete', website: p.websiteUrl ?? undefined, catalog: p,
+}));
+export const projects: ProjectMeta[] = [...products, ...infrastructure];
+export const projectByName = (name: string) => projects.find(p => p.name === name);

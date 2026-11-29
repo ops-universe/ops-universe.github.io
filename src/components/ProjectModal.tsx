@@ -8,6 +8,8 @@ import { formatDate } from '@/lib/format';
 import { Markdown } from '@/lib/markdown';
 import { projectLanguage, projectSummary, projectTags, type Project } from '@/lib/projects';
 import { LanguageDot, StatusBadge } from './Badges';
+import { ProductMark } from './ProductMark';
+import { CatalogDetails } from './CatalogDetails';
 
 /** Accessible project detail dialog with README preview, stack, links and contribution guidance. */
 export function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
@@ -83,9 +85,11 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                     </span>
                   )}
                 </div>
+                {project.meta.catalog && <div className="mt-3"><ProductMark product={project.meta.catalog}/></div>}
                 <h2 id="project-title" className="mt-3 break-words font-mono text-xl font-semibold text-ink sm:text-2xl">
                   {project.meta.name}
                 </h2>
+                {project.meta.catalog && <p className="mt-1 text-sm font-semibold text-ink">{project.meta.catalog.tagline}</p>}
                 <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{projectSummary(project)}</p>
               </div>
               <button
@@ -102,14 +106,14 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
             <div className="overflow-y-auto p-5 sm:p-7">
               <div className="grid gap-6 md:grid-cols-[1fr_220px]">
                 <div className="min-w-0 space-y-7">
-                  <section>
+                  {project.meta.catalog ? <CatalogDetails product={project.meta.catalog}/> : <section>
                     <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted/80">Highlights</h3>
                     <ul className="prose-ou mt-3 text-sm">
                       {project.meta.highlights.map((h) => (
                         <li key={h}>{h}</li>
                       ))}
                     </ul>
-                  </section>
+                  </section>}
 
                   {repo && (
                     <section>
@@ -192,18 +196,19 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                       ))}
                     </ul>
                   </div>
-                  {repo && (
+                  {(repo || project.meta.catalog?.repositoryUrl) && (
                     <div className="flex flex-col gap-2">
-                      <a href={repo.html_url} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink transition-shadow hover:shadow-glow">
+                      <a href={project.meta.catalog?.repositoryUrl || repo?.html_url} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink transition-shadow hover:shadow-glow">
                         <Github className="h-4 w-4" aria-hidden="true" /> Open repository
                       </a>
-                      {project.meta.pr && (
+                      {project.meta.catalog?.documentationUrl && <a href={project.meta.catalog.documentationUrl} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm text-ink hover:border-accent/60"><BookOpenText className="h-4 w-4" aria-hidden="true"/> Scope evidence</a>}
+                      {project.meta.pr && repo && (
                         <a href={`${repo.html_url}/pull/${project.meta.pr}`} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm text-ink transition-colors hover:border-accent/60">
                           <GitPullRequest className="h-4 w-4" aria-hidden="true" /> Review PR #{project.meta.pr}
                         </a>
                       )}
-                      {(project.meta.website || repo.homepage) && (
-                        <a href={project.meta.website || repo.homepage || undefined} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm text-ink hover:border-accent/60">
+                      {(project.meta.website || (!project.meta.catalog && repo?.homepage)) && (
+                        <a href={project.meta.website || (!project.meta.catalog ? repo?.homepage : undefined) || undefined} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm text-ink hover:border-accent/60">
                           <ExternalLink className="h-4 w-4" aria-hidden="true" /> {project.meta.website ? 'Product website' : 'Homepage'}
                         </a>
                       )}

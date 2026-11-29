@@ -1,261 +1,80 @@
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { FolderSearch, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { Search, RotateCcw } from 'lucide-react';
+import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataSourceBadge } from '@/components/Badges';
-import { ProjectCard, ProjectCardSkeleton } from '@/components/ProjectCard';
+import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectModal } from '@/components/ProjectModal';
-import { Reveal } from '@/components/Reveal';
 import { SectionHeading } from '@/components/SectionHeading';
-import type { ProjectStatus } from '@/data/projects';
+import { catalog, catalogById } from '@/data/projects';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useOrgData } from '@/hooks/useOrgData';
-import { cn } from '@/lib/cn';
-import { mergeProjects, projectLanguage, projectSummary, projectTags, type Project } from '@/lib/projects';
+import { mergeProjects, projectLanguage, projectTags, type Project } from '@/lib/projects';
 
-type FilterKey = 'status' | 'category' | 'language' | 'topic';
-const STATUS_ORDER: ProjectStatus[] = ['Foundation', 'In review', 'Planned'];
-type Sort = 'curated' | 'recent' | 'name';
-
-function FilterGroup({ label, options, value, onChange }: { label: string; options: string[]; value: string | null; onChange: (v: string | null) => void }) {
-  return (
-    <fieldset className="min-w-0">
-      <legend className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted/80">{label}</legend>
-      <div className="flex flex-wrap gap-1.5">
-        {options.map((o) => {
-          const active = value === o;
-          return (
-            <button
-              key={o}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChange(active ? null : o)}
-              className={cn(
-                'relative min-h-9 rounded-full border px-3 text-xs transition-colors active:scale-95',
-                active ? 'border-accent/60 text-accent-ink' : 'border-line bg-surface/60 text-muted hover:border-accent/40 hover:text-ink',
-              )}
-            >
-              {active && <motion.span layoutId={`filter-${label}`} className="absolute inset-0 rounded-full bg-accent" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
-              <span className="relative">{o}</span>
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
-  );
-}
-
-function EmptyState({ onReset, children }: { onReset: () => void; children: ReactNode }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="card col-span-full flex flex-col items-center px-6 py-16 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl border border-line bg-elevated text-muted">
-        <FolderSearch className="h-6 w-6" aria-hidden="true" />
-      </span>
-      <h2 className="mt-5 text-lg font-semibold text-ink">No projects match</h2>
-      <p className="mt-2 max-w-sm text-sm text-muted">{children}</p>
-      <button type="button" onClick={onReset} className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-xl border border-line px-4 text-sm text-ink transition-colors hover:border-accent/60">
-        <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset filters
-      </button>
-    </motion.div>
-  );
-}
+const selectClass='h-11 min-w-0 w-full rounded-xl border border-line bg-bg px-3 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 export function Projects() {
-  useDocumentMeta({
-    title: 'Projects',
-    description: 'Every ops-universe repository and planned project: standards, starter template, CLI, UI kit and website — with live GitHub data.',
-  });
-  const state = useOrgData();
-  const [params, setParams] = useSearchParams();
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<Sort>('curated');
-  const [showFilters, setShowFilters] = useState(false);
-
-  const filters: Record<FilterKey, string | null> = {
-    status: params.get('status'),
-    category: params.get('category'),
-    language: params.get('language'),
-    topic: params.get('topic'),
-  };
-
-  const setFilter = (key: FilterKey, value: string | null) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    setParams(next, { replace: true });
-  };
-
-  const reset = () => {
-    setQuery('');
-    const next = new URLSearchParams();
-    const open = params.get('open');
-    if (open) next.set('open', open);
-    setParams(next, { replace: true });
-  };
-
-  const all = useMemo(() => (state.data ? mergeProjects(state.data.repos) : []), [state.data]);
-
-  const options = useMemo(
-    () => ({
-      status: STATUS_ORDER.filter((s) => all.some((p) => p.meta.status === s)),
-      category: [...new Set(all.map((p) => p.meta.category))].sort(),
-      language: [...new Set(all.map(projectLanguage).filter((l): l is string => !!l))].sort(),
-      topic: [...new Set(all.flatMap(projectTags))].sort(),
-    }),
-    [all],
-  );
-
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = all.filter((p) => {
-      if (filters.status && p.meta.status !== filters.status) return false;
-      if (filters.category && p.meta.category !== filters.category) return false;
-      if (filters.language && projectLanguage(p) !== filters.language) return false;
-      if (filters.topic && !projectTags(p).includes(filters.topic)) return false;
-      if (!q) return true;
-      return [p.meta.name, projectSummary(p), ...projectTags(p), p.meta.category, ...p.meta.stack].join(' ').toLowerCase().includes(q);
-    });
-    if (sort === 'name') return [...list].sort((a, b) => a.meta.name.localeCompare(b.meta.name));
-    if (sort === 'recent') return [...list].sort((a, b) => (b.repo?.pushed_at ?? '').localeCompare(a.repo?.pushed_at ?? ''));
-    return list;
-  }, [all, query, sort, filters.status, filters.category, filters.language, filters.topic]);
-
-  const activeCount = Object.values(filters).filter(Boolean).length + (query ? 1 : 0);
-
-  const openName = params.get('open');
-  const selected: Project | null = (openName && all.find((p) => p.meta.name === openName)) || null;
-  const openProject = useCallback(
-    (name: string) => {
-      const next = new URLSearchParams(params);
-      next.set('open', name);
-      setParams(next);
-    },
-    [params, setParams],
-  );
-  const closeProject = useCallback(() => {
-    const next = new URLSearchParams(params);
-    next.delete('open');
-    setParams(next, { replace: true });
-  }, [params, setParams]);
-
-  return (
-    <div className="container pb-10 pt-32 sm:pt-36">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <SectionHeading as="h1" eyebrow="Projects" title="Every repository, in one place.">
-          Live repository data from GitHub, joined with curated summaries from each README. Planned projects are listed so you can see
-          where things are heading.
-        </SectionHeading>
-        <Reveal>
-          <DataSourceBadge loading={state.status === 'loading'} source={state.data?.source} fetchedAt={state.data?.fetchedAt} />
-        </Reveal>
-      </div>
-
-      <Reveal delay={0.05} className="glass sticky top-[72px] z-30 mt-10 rounded-2xl p-3 sm:p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="relative flex-1">
-            <span className="sr-only">Search projects</span>
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name, topic or stack…"
-              className="h-11 w-full rounded-xl border border-line bg-bg/60 pl-10 pr-10 text-sm text-ink transition-colors placeholder:text-muted/70 hover:border-accent/40 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20"
-            />
-            {query && (
-              <button type="button" onClick={() => setQuery('')} className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted hover:text-ink" aria-label="Clear search">
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </label>
-          <div className="flex gap-2">
-            <label className="relative flex-1 sm:flex-none">
-              <span className="sr-only">Sort projects</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as Sort)}
-                className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-line bg-bg/60 px-3.5 pr-8 text-sm text-ink hover:border-accent/40 focus:border-accent/60 focus:outline-none"
-              >
-                <option value="curated">Sort: Curated</option>
-                <option value="recent">Sort: Recently pushed</option>
-                <option value="name">Sort: Name</option>
-              </select>
-              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted" aria-hidden="true">
-                ▾
-              </span>
-            </label>
-            <button
-              type="button"
-              onClick={() => setShowFilters((s) => !s)}
-              aria-expanded={showFilters}
-              aria-controls="project-filters"
-              className={cn(
-                'inline-flex h-11 items-center gap-2 rounded-xl border px-3.5 text-sm transition-colors',
-                showFilters ? 'border-accent/60 text-ink' : 'border-line text-muted hover:text-ink',
-              )}
-            >
-              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-              Filters
-              {activeCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 font-mono text-[10px] text-accent-ink">{activeCount}</span>}
-            </button>
-          </div>
-        </div>
-        <AnimatePresence initial={false}>
-          {showFilters && (
-            <motion.div
-              id="project-filters"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <LayoutGroup>
-                <div className="mt-4 grid gap-5 border-t border-line/70 pt-4 md:grid-cols-[auto_1fr_auto]">
-                  <FilterGroup label="Status" options={options.status} value={filters.status} onChange={(v) => setFilter('status', v)} />
-                  <FilterGroup label="Category" options={options.category} value={filters.category} onChange={(v) => setFilter('category', v)} />
-                  <FilterGroup label="Language" options={options.language} value={filters.language} onChange={(v) => setFilter('language', v)} />
-                  <div className="md:col-span-3">
-                    <FilterGroup label="Topic" options={options.topic} value={filters.topic} onChange={(v) => setFilter('topic', v)} />
-                  </div>
-                </div>
-              </LayoutGroup>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Reveal>
-
-      <p className="mt-6 font-mono text-xs text-muted" aria-live="polite">
-        {state.status === 'loading' ? 'Loading repositories…' : `${visible.length} of ${all.length} projects`}
-        {activeCount > 0 && (
-          <button type="button" onClick={reset} className="ml-3 text-accent underline-offset-2 hover:underline">
-            Clear all
-          </button>
-        )}
-      </p>
-
-      {state.status === 'loading' ? (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Loading repositories">
-          {Array.from({ length: 6 }, (_, i) => (
-            <ProjectCardSkeleton key={i} />
-          ))}
-        </div>
-      ) : (
-        <motion.div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}>
-          <AnimatePresence initial={false}>
-            {visible.length === 0 ? (
-              <EmptyState key="empty" onReset={reset}>
-                Nothing matches {query ? `“${query}”` : 'these filters'}. Try a broader search, or clear filters to see all {all.length} projects.
-              </EmptyState>
-            ) : (
-              visible.map((p) => <ProjectCard key={p.meta.name} project={p} onOpen={openProject} />)
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
-      {state.data?.error && <p className="mt-6 font-mono text-xs text-warn">{state.data.error}</p>}
-
-      <ProjectModal project={selected} onClose={closeProject} />
-    </div>
-  );
+ useDocumentMeta({title:'Product Catalog',description:'Explore 51 canonical Ops Universe products across eight AI engineering domains, with evidence-based maturity, shared branding, dependencies and roadmaps.'});
+ const state=useOrgData(), [params,setParams]=useSearchParams();
+ const all=useMemo(()=>mergeProjects(state.data?.repos??[]),[state.data]);
+ const query=params.get('q')??'', domain=params.get('category')??'', status=params.get('status')??'', availability=params.get('availability')??'',sort=params.get('sort')??'catalog';
+ const language=params.get('language')??'',topic=params.get('topic')??'';
+ const set=useCallback((key:string,value:string)=>{const next=new URLSearchParams(params);if(value)next.set(key,value);else next.delete(key);setParams(next,{replace:true});},[params,setParams]);
+ const reset=()=>{const next=new URLSearchParams();const open=params.get('open');if(open)next.set('open',open);setParams(next,{replace:true});};
+ const openProject=useCallback((name:string)=>{const next=new URLSearchParams(params);next.set('open',name);setParams(next);},[params,setParams]);
+ const closeProject=useCallback(()=>set('open',''),[set]);
+ const selected=all.find(p=>p.meta.name===params.get('open'))??null;
+ const visible=useMemo(()=>{
+   const q=query.trim().toLowerCase();
+   const rows=all.filter(p=>{
+     const m=p.meta,c=m.catalog;
+     if(domain&&m.category!==domain)return false;
+     if(status&&m.status!==status)return false;
+     if(availability&&c?.availability!==availability)return false;
+     if(language&&projectLanguage(p)!==language)return false;
+     if(topic&&!projectTags(p).includes(topic))return false;
+     return !q||[m.name,m.summary,m.category,c?.tagline??'',c?.vision??'',...(c?.scope??[]),...(c?.dependencies.mandatory??[]).map(id=>catalogById.get(id)?.name??id),...(c?.contracts.map(x=>x.name)??[]),...projectTags(p)].join(' ').toLowerCase().includes(q);
+   });
+   if(sort==='name')rows.sort((a,b)=>a.meta.name.localeCompare(b.meta.name));
+   if(sort==='recent')rows.sort((a,b)=>(b.repo?.pushed_at??'').localeCompare(a.repo?.pushed_at??''));
+   return rows;
+ },[all,query,domain,status,availability,sort,language,topic]);
+ const visibleProducts=visible.filter(p=>p.meta.catalog),infra=visible.filter(p=>!p.meta.catalog);
+ const statuses=[...new Set(all.map(p=>p.meta.status))];
+ const hasFilters=!!(query||domain||status||availability||language||topic||sort!=='catalog');
+ const renderCard=(p:Project)=><div key={p.meta.name} className="min-w-0" {...(p.meta.catalog?{'data-product-id':p.meta.catalog.id}:{})}><ProjectCard project={p} onOpen={openProject} className="h-full"/></div>;
+ return <div className="container pb-16 pt-32 sm:pt-36" data-catalog-page>
+  <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+   <SectionHeading as="h1" eyebrow="Product catalog" title="The complete Ops Universe.">51 products across eight AI engineering domains. Foundations, verified scope and public availability are separate from release readiness.</SectionHeading>
+   <DataSourceBadge loading={state.status==='loading'} source={state.data?.source} fetchedAt={state.data?.fetchedAt}/>
+  </div>
+  <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Catalog summary">
+   {[[catalog.products.length,'Products'],[catalog.categories.length,'Domains'],[catalog.products.filter(p=>p.maturity==='Verified scoped complete').length,'Scoped implementations'],[catalog.products.filter(p=>p.maturity==='Scaffolded').length,'Scaffolded']].map(([n,label])=><div key={label} className="card rounded-2xl p-4"><p className="font-mono text-2xl font-semibold text-ink sm:text-3xl">{n}</p><p className="mt-1 text-xs text-muted">{label}</p></div>)}
+  </div>
+  <div className="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+   <label className="block text-sm font-semibold text-ink" htmlFor="catalog-search">Search catalog</label>
+   <div className="relative mt-2"><Search aria-hidden="true" className="absolute left-3 top-3.5 h-4 w-4 text-muted"/><input id="catalog-search" type="search" value={query} onChange={e=>set('q',e.target.value)} placeholder="Search products, scope, contracts or dependencies" className={selectClass+' pl-10'}/></div>
+   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <label className="text-xs font-semibold text-ink">Domain<select aria-label="Domain" className={selectClass+' mt-1'} value={domain} onChange={e=>set('category',e.target.value)}><option value="">All domains</option>{catalog.categories.map(c=><option key={c.name}>{c.name}</option>)}</select></label>
+    <label className="text-xs font-semibold text-ink">Maturity<select aria-label="Maturity" className={selectClass+' mt-1'} value={status} onChange={e=>set('status',e.target.value)}><option value="">All maturity levels</option>{statuses.map(s=><option key={s}>{s}</option>)}</select></label>
+    <label className="text-xs font-semibold text-ink">Availability<select aria-label="Availability" className={selectClass+' mt-1'} value={availability} onChange={e=>set('availability',e.target.value)}><option value="">All availability</option><option>Public source</option><option>Not publicly available</option></select></label>
+    <label className="text-xs font-semibold text-ink">Sort<select aria-label="Sort" className={selectClass+' mt-1'} value={sort} onChange={e=>set('sort',e.target.value)}><option value="catalog">Catalog order</option><option value="name">Name</option><option value="recent">Recently pushed (public data)</option></select></label>
+   </div>
+   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <p className="text-sm text-muted" aria-live="polite" data-catalog-count>{visibleProducts.length} of {catalog.products.length} products</p>
+    {hasFilters&&<button type="button" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-sm text-ink hover:border-accent focus-visible:ring-2 focus-visible:ring-accent" onClick={reset}><RotateCcw className="h-4 w-4" aria-hidden="true"/>Clear filters</button>}
+   </div>
+  </div>
+  {!visible.length&&<section className="card mt-8 p-8 text-center"><h2 className="font-semibold text-ink">No projects match</h2><p className="mt-2 text-sm text-muted">Try another search or clear filters.</p></section>}
+  {catalog.categories.map(c=>{
+   const rows=visibleProducts.filter(p=>p.meta.category===c.name);
+   return rows.length>0&&<section key={c.name} className="mt-10" data-catalog-domain={c.name} aria-labelledby={'domain-'+c.name.replace(/[^a-zA-Z]/g,'-')}>
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2"><h2 id={'domain-'+c.name.replace(/[^a-zA-Z]/g,'-')} className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{c.name}</h2><span className="font-mono text-xs text-muted">{rows.length}/{c.count}</span></div>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{rows.map(renderCard)}</div>
+   </section>;
+  })}
+  {infra.length>0&&<section className="mt-14 border-t border-line pt-8" aria-labelledby="shared-foundations"><h2 id="shared-foundations" className="text-2xl font-semibold text-ink">Shared infrastructure</h2><p className="mt-2 text-sm text-muted">Standards, tools and governance foundations; not included in the 51-product count.</p><div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{infra.map(renderCard)}</div></section>}
+  <div className="mt-10 rounded-xl border border-line p-4 text-xs leading-relaxed text-muted">Catalog source: <a href={'https://github.com/ops-universe/ops-standards/blob/'+catalog.catalogCommit+'/ops-catalog.json'} target="_blank" rel="noreferrer noopener" className="text-ink underline">canonical registry {catalog.catalogCommit.slice(0,8)}</a>. Restricted scaffold evidence is owner-attested; public source and website links are emitted only when the registry qualifies them. Product release is a separate gate.</div>
+  {state.data?.error&&<p className="mt-3 text-xs text-muted">{state.data.error}</p>}
+  <ProjectModal project={selected} onClose={closeProject}/>
+ </div>;
 }

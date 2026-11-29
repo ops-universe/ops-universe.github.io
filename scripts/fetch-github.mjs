@@ -3,7 +3,7 @@
 // site falls back to when the live API is rate limited or offline.
 // GITHUB_TOKEN (optional) is read here, in Node, and never reaches the client bundle.
 // Only whitelisted public fields are kept, so nothing private is written to disk.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const ORG = process.env.GITHUB_ORG || 'ops-universe';
@@ -36,8 +36,11 @@ const REPO_KEYS = [
 
 const org = pick(await gh(`/orgs/${ORG}`), ORG_KEYS);
 const rawRepos = (await gh(`/orgs/${ORG}/repos?per_page=100&type=public&sort=pushed`)) ?? [];
+const catalog=JSON.parse(await readFile(new URL('../src/data/catalog.generated.json',import.meta.url),'utf8'));
+const allowed=new Set(['.github','ops-standards','ops-template','ops-cli','ops-ui','ops-universe.github.io',...catalog.products.filter(p=>p.repositoryUrl!==null).map(p=>p.name)]);
 const repos = [];
 for (const r of rawRepos) {
+  if(r.private!==false || !allowed.has(r.name))continue;
   const repo = pick(r, REPO_KEYS);
   repo.license = r.license?.spdx_id && r.license.spdx_id !== 'NOASSERTION' ? r.license.spdx_id : null;
   repo.readme = await gh(`/repos/${ORG}/${r.name}/readme`, 'application/vnd.github.raw');

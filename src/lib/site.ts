@@ -26,7 +26,7 @@ export const site = {
 
 export const nav = [
   { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
+  { to: '/projects', label: 'Catalog' },
   { to: '/about', label: 'About' },
   { to: '/blog', label: 'Insights' },
   { to: '/contact', label: 'Get involved' },

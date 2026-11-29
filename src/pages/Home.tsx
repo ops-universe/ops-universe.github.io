@@ -392,12 +392,12 @@ function Ecosystem() {
           </span>
         }
       >
-        Foundations merged on <code className="text-accent">main</code> and what is planned next — live from GitHub.
+        Explore 51 canonical products across eight domains. Public repository metadata is enriched from GitHub.
       </SectionHeading>
       <Reveal className="flex items-center gap-4">
         <DataSourceBadge loading={state.status === 'loading'} source={state.data?.source} fetchedAt={state.data?.fetchedAt} />
         <Link to="/projects" className="group inline-flex items-center gap-2 whitespace-nowrap text-sm text-ink">
-          <span className="link-underline">All projects</span>
+          <span className="link-underline">All 51 products</span>
           <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       </Reveal>
@@ -407,7 +407,7 @@ function Ecosystem() {
   const items =
     state.status === 'loading'
       ? Array.from({ length: 5 }, (_, i) => <ProjectCardSkeleton key={i} />)
-      : projects.map((p) => <ProjectCard key={p.meta.name} project={p} onOpen={open} />);
+      : projects.filter(p=>p.meta.featured).map((p) => <ProjectCard key={p.meta.name} project={p} onOpen={open} />);
 
   return <HorizontalGallery label="The ecosystem" header={header} items={items} />;
 }
