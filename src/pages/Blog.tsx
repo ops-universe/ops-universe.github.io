@@ -52,7 +52,7 @@ export function Blog() {
       </div>
 
       {lead && (
-        <motion.article key={lead.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="ops-card ops-card-interactive ops-card-lift group relative mt-8 overflow-hidden p-6 sm:p-10">
+        <motion.article key={lead.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="ops-card ops-card-editorial ops-card-editorial-feature ops-card-interactive ops-card-lift group relative mt-8 overflow-hidden p-6 sm:p-10">
           <div className="bg-grid mask-radial absolute inset-0 opacity-10" aria-hidden="true" />
           <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-2xl">
@@ -85,7 +85,7 @@ export function Blog() {
 
       <Stagger key={tag ?? 'all'} className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {rest.map((p) => (
-          <motion.article key={p.slug} variants={staggerItem} className="ops-card ops-card-interactive ops-card-lift group relative flex flex-col p-6">
+          <motion.article key={p.slug} variants={staggerItem} className="ops-card ops-card-editorial ops-card-interactive ops-card-lift group relative flex flex-col p-6">
             <div className="flex items-center justify-between gap-2">
               <ExampleLabel />
               <span className="font-mono text-xs text-muted">{readingMinutes(postText(p))} min</span>
@@ -96,7 +96,7 @@ export function Blog() {
               </Link>
             </h2>
             <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{p.excerpt}</p>
-            <div className="mt-5 flex items-center justify-between ops-card-footer pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 ops-card-footer">
               <span className="font-mono text-xs text-muted">from {p.basedOn}</span>
               <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </div>

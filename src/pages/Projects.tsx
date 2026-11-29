@@ -71,9 +71,9 @@ export function Projects() {
   <section className="mt-8" aria-labelledby="explore-domains">
    <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="explore-domains" className="text-lg font-semibold text-ink">Explore by domain</h2><button type="button" onClick={()=>set('category','')} aria-pressed={!domain} className="min-h-10 rounded-lg border border-line px-3 text-xs font-semibold text-ink hover:border-accent">All domains · {total}</button></div>
    <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4" data-domain-tiles>
-    {catalog.categories.map((c,i)=>{const d=domains[i]??domains[0]!;const Icon=d.icon;return <button type="button" key={c.name} data-domain-tile={c.name} aria-pressed={domain===c.name} onClick={()=>set('category',domain===c.name?'':c.name)} className={'ops-card ops-card-compact ops-card-interactive relative flex min-h-[116px] min-w-0 flex-col items-start gap-2 overflow-hidden p-3 text-left sm:p-4 '+(domain===c.name?'border-accent ring-1 ring-accent':'border-line')}>
+    {catalog.categories.map((c,i)=>{const d=domains[i]??domains[0]!;const Icon=d.icon;return <button type="button" key={c.name} data-domain-tile={c.name} aria-pressed={domain===c.name} onClick={()=>set('category',domain===c.name?'':c.name)} className={'ops-card ops-card-compact ops-card-domain ops-card-interactive relative flex min-h-[116px] min-w-0 flex-col items-start gap-2 overflow-hidden p-3 text-left sm:p-4 '+(domain===c.name?'border-accent ring-1 ring-accent':'border-line')}>
      <span className="absolute inset-x-0 top-0 h-0.5" style={{backgroundColor:d.color}} aria-hidden="true"/>
-     <span className="flex w-full items-center justify-between gap-2"><Icon className="h-5 w-5 shrink-0 text-ink" aria-hidden="true"/><span className="font-mono text-xs tabular-nums text-muted">{c.count} products</span></span>
+     <span className="flex w-full items-center justify-between gap-2"><span className="ops-card-icon"><Icon className="h-5 w-5 shrink-0 text-ink" aria-hidden="true"/></span><span className="font-mono text-xs tabular-nums text-muted">{c.count} products</span></span>
      <span className="break-words text-sm font-semibold leading-snug text-ink">{c.name}</span><span className="hidden text-xs leading-relaxed text-muted sm:block">{d.hint}</span>
     </button>})}
    </div>
