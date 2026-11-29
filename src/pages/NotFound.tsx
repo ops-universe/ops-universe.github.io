@@ -41,7 +41,7 @@ export function NotFound() {
           <p className="eyebrow text-danger">Route denied</p>
           <h1 className="mt-4 text-display-lg font-semibold text-ink">This page isn't in the policy.</h1>
           <p className="mt-4 max-w-md text-muted sm:text-lg">Unknown actions are denied by default — and so are unknown routes. The page may have moved, or never existed.</p>
-          <pre className="card mt-8 overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+          <pre className="ops-card ops-card-technical mt-8 overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
             <code>
               <span className="text-muted">&gt; </span>
               <span className="text-ink">decide</span>

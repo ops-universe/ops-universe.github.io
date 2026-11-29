@@ -24,7 +24,7 @@ function renderBlock(b: Block, i: number) {
       );
     case 'code':
       return (
-        <figure key={i} className="my-6 overflow-hidden rounded-xl border border-line bg-bg/80">
+        <figure key={i} className="ops-card ops-card-technical my-6 overflow-hidden">
           <figcaption className="flex items-center justify-between border-b border-line/70 bg-elevated/50 px-4 py-2 font-mono text-[11px] text-muted">
             <span>{b.lang}</span>
             <span className="flex gap-1.5" aria-hidden="true">
@@ -40,7 +40,7 @@ function renderBlock(b: Block, i: number) {
       );
     case 'callout':
       return (
-        <aside key={i} className="my-6 flex gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4 text-sm leading-relaxed text-ink/90">
+        <aside key={i} className="ops-card ops-card-callout my-6 flex gap-3 p-4 text-sm leading-relaxed text-ink/90">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
           <p className="!my-0">{b.text}</p>
         </aside>
@@ -117,7 +117,7 @@ export function BlogPost() {
       <div className="container mt-14 grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="lg:order-none">
           <nav aria-label="Table of contents" className="lg:sticky lg:top-28">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted/80">On this page</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">On this page</p>
             <div className="relative mt-4 hidden h-px bg-line lg:block" aria-hidden="true">
               <motion.div className="absolute inset-0 origin-left bg-accent" style={{ scaleX: progress }} />
             </div>
@@ -132,7 +132,7 @@ export function BlogPost() {
                       active === s.id ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink',
                     )}
                   >
-                    <span className="mr-2 font-mono text-[11px] text-muted/60">0{i + 1}</span>
+                    <span className="mr-2 font-mono text-[11px] text-muted">0{i + 1}</span>
                     {s.heading}
                   </a>
                 </li>
@@ -148,7 +148,7 @@ export function BlogPost() {
               {s.blocks.map(renderBlock)}
             </section>
           ))}
-          <p className="!mt-14 rounded-xl border border-line bg-surface/60 p-4 font-mono text-xs leading-relaxed text-muted">
+          <p className="ops-card ops-card-inset !mt-14 p-4 font-mono text-xs leading-relaxed text-muted">
             Example article: written to demonstrate this layout and summarize public repository content. Not an official publication; no author or date is claimed.
           </p>
         </div>
@@ -161,7 +161,7 @@ export function BlogPost() {
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {related.map((p) => (
-              <Link key={p.slug} to={`/blog/${p.slug}`} className="card glow-border group flex flex-col p-6 transition-transform hover:-translate-y-1">
+              <Link key={p.slug} to={`/blog/${p.slug}`} className="ops-card ops-card-interactive ops-card-lift group flex flex-col p-6">
                 <span className="font-mono text-xs text-muted">{p.tags.map((t) => `#${t}`).join(' ')}</span>
                 <span className="mt-3 text-lg font-semibold text-ink">{p.title}</span>
                 <span className="mt-2 text-sm text-muted">{p.excerpt}</span>

@@ -78,7 +78,7 @@ export function ThemeToggle() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -6, scale: 0.97, filter: 'blur(4px)' }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-card absolute right-0 top-[calc(100%+12px)] z-50 w-[288px] origin-top-right rounded-2xl !bg-surface/90 p-3"
+            className="ops-card ops-card-overlay absolute right-0 top-[calc(100%+12px)] z-50 w-[288px] max-w-[calc(100vw-2rem)] origin-top-right p-3"
           >
             <p className="px-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Mode</p>
             <div className="relative mt-2 grid grid-cols-3 gap-1 rounded-xl border border-line/70 bg-elevated/50 p-1" role="radiogroup" aria-label="Colour mode">
@@ -113,7 +113,7 @@ export function ThemeToggle() {
                       aria-checked={active}
                       onClick={() => setPalette(p.id)}
                       className={cn(
-                        'group flex w-full items-center gap-3 rounded-xl border px-2.5 py-2 text-left transition-colors',
+                        'ops-card-row group flex w-full items-center gap-3 border px-2.5 py-2 text-left transition-colors',
                         active ? 'border-accent/50 bg-accent/10' : 'border-transparent hover:bg-elevated/70',
                       )}
                     >
