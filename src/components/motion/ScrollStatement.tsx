@@ -34,7 +34,7 @@ export function ScrollStatement({ label, text, footnote }: { label: string; text
 
   return (
     <section ref={ref} className={cn('relative', animated ? 'h-[240vh]' : '')} aria-label={label}>
-      <div className={cn('flex items-center overflow-hidden', animated ? 'sticky top-0 h-[100svh]' : 'py-28')}>
+      <div className={cn('relative flex items-center overflow-hidden', animated ? 'sticky top-0 h-[100svh]' : 'py-28')}>
         {/* concentric rings */}
         <motion.div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={animated ? { scale: ringScale, opacity: ringOpacity } : undefined} aria-hidden="true">
           {[520, 760, 1000, 1240].map((d) => (

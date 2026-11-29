@@ -38,7 +38,7 @@ function Contributors() {
               <p className="eyebrow">Founder · Maintainer</p>
               <h3 className="mt-2 text-2xl font-semibold text-ink">Ankit Parekh</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">Approves merges and sets the standards. Reach out through GitHub issues on any repository.</p>
-              <a href={site.links.maintainer} target="_blank" rel="noreferrer noopener" className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline">
+              <a href={site.links.maintainer} target="_blank" rel="noreferrer noopener" className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-accent underline underline-offset-2">
                 <Github className="h-3.5 w-3.5" aria-hidden="true" /> @AnkitParekh007
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
@@ -71,7 +71,7 @@ function Contributors() {
             ) : (
               <p className="mt-5 text-sm leading-relaxed text-muted">
                 No contributor data is available yet — repositories with only an initial commit may not report contributors.{' '}
-                <a href={site.links.contributing} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+                <a href={site.links.contributing} target="_blank" rel="noreferrer noopener" className="text-accent underline underline-offset-2">
                   Be the first.
                 </a>
               </p>
@@ -135,7 +135,7 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <SectionHeading eyebrow="Engineering principles" title={<span id="practice-title">Written down, then enforced.</span>}>
             Quoted from{' '}
-            <a href={site.links.standards} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+            <a href={site.links.standards} target="_blank" rel="noreferrer noopener" className="text-accent underline underline-offset-2">
               ops-standards
             </a>
             . Every project is held to the same rules and stays a Developer Preview until its release gates are verified.

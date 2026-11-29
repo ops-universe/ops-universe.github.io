@@ -33,7 +33,7 @@ function renderBlock(b: Block, i: number) {
               <span className="h-2 w-2 rounded-full bg-line" />
             </span>
           </figcaption>
-          <pre className="overflow-x-auto p-4 text-[13px] leading-relaxed text-ink/90">
+          <pre className="max-w-full overflow-x-auto p-4 text-[13px] leading-relaxed text-ink/90">
             <code>{b.code}</code>
           </pre>
         </figure>
@@ -141,7 +141,7 @@ export function BlogPost() {
           </nav>
         </aside>
 
-        <div className="prose-ou max-w-[68ch] text-[17px]">
+        <div className="prose-ou min-w-0 w-full max-w-[68ch] break-words text-[17px]">
           {post.sections.map((s) => (
             <section key={s.id} aria-labelledby={s.id}>
               <h2 id={s.id}>{s.heading}</h2>

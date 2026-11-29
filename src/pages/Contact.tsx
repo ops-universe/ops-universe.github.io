@@ -351,7 +351,7 @@ export function Contact() {
         <Stagger as="ol" className="mt-10 grid gap-4 md:grid-cols-3">
           {contributeSteps.map((s, i) => (
             <motion.li key={s.title} variants={staggerItem} className="ops-card relative p-6">
-              <span className="font-mono text-5xl font-semibold text-line" aria-hidden="true">
+              <span className="font-mono text-5xl font-semibold text-muted" aria-hidden="true">
                 0{i + 1}
               </span>
               <s.icon className="absolute right-6 top-6 h-5 w-5 text-accent" aria-hidden="true" />
