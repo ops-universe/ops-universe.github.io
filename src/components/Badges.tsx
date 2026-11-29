@@ -5,21 +5,21 @@ import { cn } from '@/lib/cn';
 import { LANGUAGE_COLORS } from '@/lib/projects';
 
 const STATUS: Record<ProjectStatus, { cls: string; Icon: typeof CircleDot }> = {
-  Foundation: { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
-  'In review': { cls: 'text-signal border-signal/40 bg-signal/10', Icon: GitPullRequest },
-  Scaffolded: { cls: 'text-signal border-signal/40 bg-signal/10', Icon: CircleDot },
-  'Verified scoped complete': { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
-  'In development': { cls: 'text-signal border-signal/40 bg-signal/10', Icon: GitPullRequest },
-  Implemented: { cls: 'text-signal border-signal/40 bg-signal/10', Icon: CircleDot },
-  'Developer Preview': { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
-  'Production ready': { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
-  Planned: { cls: 'text-warn border-warn/40 bg-warn/10', Icon: Hourglass },
+  Foundation: { cls: 'border-accent/40 bg-elevated', Icon: CircleDot },
+  'In review': { cls: 'border-signal/40 bg-elevated', Icon: GitPullRequest },
+  Scaffolded: { cls: 'border-signal/40 bg-elevated', Icon: CircleDot },
+  'Verified scoped complete': { cls: 'border-accent/40 bg-elevated', Icon: CircleDot },
+  'In development': { cls: 'border-signal/40 bg-elevated', Icon: GitPullRequest },
+  Implemented: { cls: 'border-signal/40 bg-elevated', Icon: CircleDot },
+  'Developer Preview': { cls: 'border-accent/40 bg-elevated', Icon: CircleDot },
+  'Production ready': { cls: 'border-accent/40 bg-elevated', Icon: CircleDot },
+  Planned: { cls: 'border-warn/40 bg-elevated', Icon: Hourglass },
 };
 
 export function StatusBadge({ status, className }: { status: ProjectStatus; className?: string }) {
   const { cls, Icon } = STATUS[status];
   return (
-    <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] leading-none', cls, className)}>
+    <span className={cn('ops-card-status inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] text-ink', cls, className)}>
       <Icon className="h-3 w-3" aria-hidden="true" />
       {status}
     </span>

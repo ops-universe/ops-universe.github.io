@@ -53,9 +53,9 @@ export function Projects() {
  const renderItem=(p:Project)=><CatalogProductItem key={p.meta.name} project={p} onOpen={openProject} view={view}/>;
  const collectionClass=view==='grid'?'grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3':'grid gap-2';
  return <div className="container pb-16 pt-28 sm:pt-32" data-catalog-page>
-  <section className="relative overflow-hidden rounded-2xl border border-line bg-surface px-5 py-7 sm:px-8 sm:py-9" aria-labelledby="catalog-title">
-   <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden="true"/>
-   <div className="pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full bg-glow-1/15 blur-[90px]" aria-hidden="true"/>
+  <section className="ops-card ops-card-feature relative overflow-hidden px-5 py-7 sm:px-8 sm:py-9" aria-labelledby="catalog-title">
+   <div className="pointer-events-none absolute inset-0 bg-grid opacity-10" aria-hidden="true"/>
+   <div className="pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full bg-glow-1/5 blur-[90px]" aria-hidden="true"/>
    <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
     <div className="max-w-2xl">
      <p className="font-mono text-xs font-semibold uppercase tracking-[.16em] text-muted">Product ecosystem</p>
@@ -65,13 +65,13 @@ export function Projects() {
     <a href="#catalog-results" className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-xl border border-line bg-bg px-4 text-sm font-semibold text-ink hover:border-accent focus-visible:ring-2 focus-visible:ring-accent lg:self-end">Browse products <ArrowRight className="h-4 w-4" aria-hidden="true"/></a>
    </div>
    <dl className="relative mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4" aria-label="Canonical catalog summary">
-    {[[total,'Registered products'],[catalog.categories.length,'Engineering domains'],[scoped,'Verified scoped complete'],[publicCount,'Public source']].map(([n,label])=><div key={label} className="min-w-0"><dt className="text-xs leading-relaxed text-muted">{label}</dt><dd className="mt-1 font-mono text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{n}</dd></div>)}
+    {[[total,'Registered products'],[catalog.categories.length,'Engineering domains'],[scoped,'Verified scoped complete'],[publicCount,'Public source']].map(([n,label])=><div key={label} className="min-w-0"><dt className="text-xs leading-relaxed text-muted">{label}</dt><dd className="mt-1 ops-card-metric font-mono text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{n}</dd></div>)}
    </dl>
   </section>
   <section className="mt-8" aria-labelledby="explore-domains">
    <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 id="explore-domains" className="text-lg font-semibold text-ink">Explore by domain</h2><button type="button" onClick={()=>set('category','')} aria-pressed={!domain} className="min-h-10 rounded-lg border border-line px-3 text-xs font-semibold text-ink hover:border-accent">All domains · {total}</button></div>
    <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4" data-domain-tiles>
-    {catalog.categories.map((c,i)=>{const d=domains[i]??domains[0]!;const Icon=d.icon;return <button type="button" key={c.name} data-domain-tile={c.name} aria-pressed={domain===c.name} onClick={()=>set('category',domain===c.name?'':c.name)} className={'relative flex min-h-[116px] min-w-0 flex-col items-start gap-2 overflow-hidden rounded-xl border bg-surface p-3 text-left transition-colors hover:border-accent sm:p-4 '+(domain===c.name?'border-accent ring-1 ring-accent':'border-line')}>
+    {catalog.categories.map((c,i)=>{const d=domains[i]??domains[0]!;const Icon=d.icon;return <button type="button" key={c.name} data-domain-tile={c.name} aria-pressed={domain===c.name} onClick={()=>set('category',domain===c.name?'':c.name)} className={'ops-card ops-card-compact ops-card-interactive relative flex min-h-[116px] min-w-0 flex-col items-start gap-2 overflow-hidden p-3 text-left sm:p-4 '+(domain===c.name?'border-accent ring-1 ring-accent':'border-line')}>
      <span className="absolute inset-x-0 top-0 h-0.5" style={{backgroundColor:d.color}} aria-hidden="true"/>
      <span className="flex w-full items-center justify-between gap-2"><Icon className="h-5 w-5 shrink-0 text-ink" aria-hidden="true"/><span className="font-mono text-xs tabular-nums text-muted">{c.count} products</span></span>
      <span className="break-words text-sm font-semibold leading-snug text-ink">{c.name}</span><span className="hidden text-xs leading-relaxed text-muted sm:block">{d.hint}</span>
@@ -80,7 +80,7 @@ export function Projects() {
   </section>
   <div id="catalog-results" className="mt-9 scroll-mt-28" data-catalog-explorer>
    <div className="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start xl:grid-cols-[230px_minmax(0,1fr)]">
-    <aside aria-label="Catalog filters" className="min-w-0 rounded-xl border border-line bg-surface p-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+    <aside aria-label="Catalog filters" className="ops-card ops-card-compact min-w-0 p-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
      <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-semibold text-ink">Filters</h2>{hasFilters&&<button type="button" onClick={reset} className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-1 text-xs font-semibold text-ink hover:underline"><RotateCcw className="h-3.5 w-3.5" aria-hidden="true"/>Clear filters</button>}</div>
      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
       <label className="text-xs font-semibold text-ink">Domain<select aria-label="Domain" className={selectClass+' mt-1'} value={domain} onChange={e=>set('category',e.target.value)}><option value="">All domains</option>{catalog.categories.map(c=><option key={c.name}>{c.name}</option>)}</select></label>
@@ -91,7 +91,7 @@ export function Projects() {
      <div className="mt-5 hidden border-t border-line pt-4 lg:block"><p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">Jump to domain</p>{catalog.categories.map(c=><button type="button" key={c.name} aria-pressed={domain===c.name} onClick={()=>set('category',domain===c.name?'':c.name)} className={'flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2 text-left text-xs leading-relaxed '+(domain===c.name?'bg-elevated font-semibold text-ink':'text-muted hover:bg-elevated hover:text-ink')}><span>{c.name}</span><span className="shrink-0 font-mono">{c.count}</span></button>)}</div>
     </aside>
     <div className="min-w-0">
-     <div className="sticky top-20 z-20 rounded-xl border border-line bg-surface p-3 sm:top-24 sm:p-4" data-catalog-toolbar>
+     <div className="ops-card ops-card-compact sticky top-20 z-20 p-3 sm:top-24 sm:p-4" data-catalog-toolbar>
       <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
        <div className="relative min-w-0 flex-1 basis-full sm:basis-auto"><label htmlFor="catalog-search" className="sr-only">Search catalog</label><Search aria-hidden="true" className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted"/><input id="catalog-search" type="search" value={query} onChange={e=>set('q',e.target.value)} placeholder="Search products or capabilities…" className={selectClass+' pl-10'}/></div>
        <div role="group" aria-label="Catalog view" className="flex shrink-0 gap-1 rounded-lg border border-line bg-bg p-1">
@@ -101,7 +101,7 @@ export function Projects() {
       </div>
       <p className="mt-2 text-xs leading-relaxed text-muted" aria-live="polite" data-catalog-count>{visibleProducts.length} of {total} products{domain?' · '+domain:''}</p>
      </div>
-     {!visible.length&&<section className="mt-5 rounded-xl border border-line bg-surface p-8 text-center"><h2 className="font-semibold text-ink">No projects match</h2><p className="mt-2 text-sm text-muted">Try a different search or change the filters.</p></section>}
+     {!visible.length&&<section className="ops-card ops-card-empty mt-5 p-8 text-center"><h2 className="font-semibold text-ink">No projects match</h2><p className="mt-2 text-sm text-muted">Try a different search or change the filters.</p></section>}
      {catalog.categories.map(c=>{
       const rows=visibleProducts.filter(p=>p.meta.category===c.name);
       return rows.length>0&&<section key={c.name} className="mt-7" data-catalog-domain={c.name} aria-labelledby={'domain-'+c.name.replace(/[^a-zA-Z]/g,'-')}>
@@ -113,7 +113,7 @@ export function Projects() {
     </div>
    </div>
   </div>
-  <div className="mt-10 rounded-xl border border-line bg-surface p-4 text-xs leading-relaxed text-muted">Catalog source: <a href={'https://github.com/ops-universe/ops-standards/blob/'+catalog.catalogCommit+'/ops-catalog.json'} target="_blank" rel="noreferrer noopener" className="text-ink underline">canonical registry {catalog.catalogCommit.slice(0,8)}</a>. Maturity reflects the accepted registry baseline, not live engineering activity. Restricted scaffold evidence is owner-attested; public links and release authorization are separate gates.</div>
+  <div className="ops-card ops-card-inset mt-10 p-4 text-xs leading-relaxed text-muted">Catalog source: <a href={'https://github.com/ops-universe/ops-standards/blob/'+catalog.catalogCommit+'/ops-catalog.json'} target="_blank" rel="noreferrer noopener" className="text-ink underline">canonical registry {catalog.catalogCommit.slice(0,8)}</a>. Maturity reflects the accepted registry baseline, not live engineering activity. Restricted scaffold evidence is owner-attested; public links and release authorization are separate gates.</div>
   {state.data?.error&&<p className="mt-3 text-xs text-muted">{state.data.error}</p>}
   <ProjectModal project={selected} onClose={closeProject}/>
  </div>;
