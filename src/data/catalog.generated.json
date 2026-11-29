@@ -1,0 +1,2607 @@
+{
+  "schemaVersion": 1,
+  "catalogCommit": "c2bd5e1a8f561328649da407df962a330ab3c5ad",
+  "brandCommit": "734f6485affea44e962a64d06fd7571ba48d43d7",
+  "baselineDate": "2026-11-29",
+  "categories": [
+    {
+      "name": "Core AI Engineering",
+      "count": 7
+    },
+    {
+      "name": "Agent Runtime and Execution",
+      "count": 7
+    },
+    {
+      "name": "Context and Knowledge",
+      "count": 6
+    },
+    {
+      "name": "Models and Compute",
+      "count": 7
+    },
+    {
+      "name": "Security and Trust",
+      "count": 8
+    },
+    {
+      "name": "Quality and Improvement",
+      "count": 6
+    },
+    {
+      "name": "Delivery and Economics",
+      "count": 8
+    },
+    {
+      "name": "Multimodal Experience",
+      "count": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "evalops",
+      "name": "evalOps",
+      "category": "Core AI Engineering",
+      "description": "Offline evaluation datasets, scoring and regression gates",
+      "tagline": "Ship AI with evidence.",
+      "vision": "Provide a bounded, interoperable evalOps capability for AI engineering teams.",
+      "scope": [
+        "Offline evaluation datasets, scoring and regression gates"
+      ],
+      "nonGoals": [
+        "Runtime authorization or independent factual certification",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "evalops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f0f6ff",
+        "lightAccent": "#2055ad",
+        "darkBackground": "#101e35",
+        "darkAccent": "#8dbbff"
+      },
+      "glyph": "M12 31l12 12 28-28M12 51h40",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/evalOps",
+      "documentationUrl": "https://github.com/ops-universe/evalOps/blob/839d0bdd96836d39fadda7682800d50c36aa397f/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "guardops",
+      "name": "guardOps",
+      "category": "Core AI Engineering",
+      "description": "Deterministic action governance, argument checks and approvals",
+      "tagline": "Trust is a policy, not a prompt.",
+      "vision": "Provide a bounded, interoperable guardOps capability for AI engineering teams.",
+      "scope": [
+        "Deterministic action governance, argument checks and approvals"
+      ],
+      "nonGoals": [
+        "Distributed identity or hostile-host isolation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "guardops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#fff4f5",
+        "lightAccent": "#a82d49",
+        "darkBackground": "#30151f",
+        "darkAccent": "#ffa0b4"
+      },
+      "glyph": "M32 8l21 8v16c0 12-9 20-21 25-12-5-21-13-21-25V16z M23 32l6 6 12-13",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/guardOps",
+      "documentationUrl": "https://github.com/ops-universe/guardOps/blob/8145c2482b69f8e8a48a402291dafbd5b83fdd3b/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "ragops",
+      "name": "ragOps",
+      "category": "Core AI Engineering",
+      "description": "Corpus retrieval, hybrid search and citation assembly",
+      "tagline": "Retrieve better. Ground every answer.",
+      "vision": "Provide a bounded, interoperable ragOps capability for AI engineering teams.",
+      "scope": [
+        "Corpus retrieval, hybrid search and citation assembly"
+      ],
+      "nonGoals": [
+        "Enterprise ACL authentication or factual certification",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "ragops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff8f5",
+        "lightAccent": "#236c52",
+        "darkBackground": "#132c24",
+        "darkAccent": "#82e2b4"
+      },
+      "glyph": "M10 13h16v38H10zM30 13h14v23H30zM48 13h6v23M35 47a10 10 0 1 0 20 0 10 10 0 0 0-20 0M53 54l5 5",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/ragOps",
+      "documentationUrl": "https://github.com/ops-universe/ragOps/blob/ebfbfaef9c659461f187a67a86ed5b6458c47654/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "traceops",
+      "name": "traceOps",
+      "category": "Core AI Engineering",
+      "description": "Local traces, spans, diagnostics and retention",
+      "tagline": "Every AI decision leaves evidence.",
+      "vision": "Provide a bounded, interoperable traceOps capability for AI engineering teams.",
+      "scope": [
+        "Local traces, spans, diagnostics and retention"
+      ],
+      "nonGoals": [
+        "OTLP compatibility or compliance attestation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "traceops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f2f7fa",
+        "lightAccent": "#385e78",
+        "darkBackground": "#192832",
+        "darkAccent": "#9dd3f5"
+      },
+      "glyph": "M9 32h10l7-17 10 34 8-17h11",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/traceOps",
+      "documentationUrl": "https://github.com/ops-universe/traceOps/blob/8e065b040e514bd9989da4b9710a6f3f46cd4ad4/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "mcpops",
+      "name": "mcpOps",
+      "category": "Core AI Engineering",
+      "description": "MCP inventory, protocol and tool invocation governance",
+      "tagline": "Connect intelligence. Control capabilities.",
+      "vision": "Provide a bounded, interoperable mcpOps capability for AI engineering teams.",
+      "scope": [
+        "MCP inventory, protocol and tool invocation governance"
+      ],
+      "nonGoals": [
+        "General connector marketplace or arbitrary remote trust",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "mcpops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f9f2ff",
+        "lightAccent": "#8034a0",
+        "darkBackground": "#281633",
+        "darkAccent": "#e8adff"
+      },
+      "glyph": "M10 14h18v18H10zM36 32h18v18H36zM28 23h12v9M36 41H24v-9",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/mcpOps",
+      "documentationUrl": "https://github.com/ops-universe/mcpOps/blob/fdeeec7f8eeea07cbe10458f9a37d2faa54f6525/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "workflowops",
+      "name": "workflowOps",
+      "category": "Core AI Engineering",
+      "description": "Durable DAG orchestration, retries and checkpoints",
+      "tagline": "Build agents that finish reliably.",
+      "vision": "Provide a bounded, interoperable workflowOps capability for AI engineering teams.",
+      "scope": [
+        "Durable DAG orchestration, retries and checkpoints"
+      ],
+      "nonGoals": [
+        "Exactly-once external effects or hostile-host sandbox",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "workflowops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f4f9ee",
+        "lightAccent": "#4b6d12",
+        "darkBackground": "#202c14",
+        "darkAccent": "#b9e66c"
+      },
+      "glyph": "M8 10h18v16H8zM38 10h18v16H38zM23 40h18v14H23zM17 26v7h15v7M47 26v7H32",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/workflowOps",
+      "documentationUrl": "https://github.com/ops-universe/workflowOps/blob/33557e1bae639443e8a0e23ab86c5504dddd18e8/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "dataops",
+      "name": "dataOps",
+      "category": "Core AI Engineering",
+      "description": "Dataset profiling, quality, split integrity and regression",
+      "tagline": "Better data. More reliable AI.",
+      "vision": "Provide a bounded, interoperable dataOps capability for AI engineering teams.",
+      "scope": [
+        "Dataset profiling, quality, split integrity and regression"
+      ],
+      "nonGoals": [
+        "General ETL platform or anonymity guarantees",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "dataops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P0",
+      "maturity": "Verified scoped complete",
+      "phases": [
+        "Preserve documented verified scope",
+        "Reverify regressions and contracts",
+        "Separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#fffbed",
+        "lightAccent": "#805700",
+        "darkBackground": "#2b2413",
+        "darkAccent": "#f7cf64"
+      },
+      "glyph": "M12 17c0-10 40-10 40 0s-40 10-40 0v30c0 10 40 10 40 0V17M12 32c0 10 40 10 40 0",
+      "availability": "Public source",
+      "repositoryUrl": "https://github.com/ops-universe/dataOps",
+      "documentationUrl": "https://github.com/ops-universe/dataOps/blob/13722a23fbe4f2064ba537dd1a0910c4c5a8dee0/docs/status/IMPLEMENTATION-STATUS.md",
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Public scoped baseline"
+    },
+    {
+      "id": "agentops",
+      "name": "agentOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Agent lifecycle, task execution and cancellation",
+      "tagline": "Run agents with purpose.",
+      "vision": "Provide a bounded, interoperable agentOps capability for AI engineering teams.",
+      "scope": [
+        "Agent lifecycle, task execution and cancellation"
+      ],
+      "nonGoals": [
+        "Durable DAG scheduling owned by workflowOps",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "harnessops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "agentops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "harnessops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with harnessops; no implicit authorization."
+        }
+      ],
+      "priority": "P1",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f0effa",
+        "lightAccent": "#1f1b7e",
+        "darkBackground": "#17162d",
+        "darkAccent": "#9c98eb"
+      },
+      "glyph": "M18 21h28v28H18zM32 21V10M28 10h8M24 31h2M38 31h2M25 41h14M10 28v14M54 28v14",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "harnessops",
+      "name": "harnessOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Execution envelopes, budgets and deterministic harnesses",
+      "tagline": "Make every agent run accountable.",
+      "vision": "Provide a bounded, interoperable harnessOps capability for AI engineering teams.",
+      "scope": [
+        "Execution envelopes, budgets and deterministic harnesses"
+      ],
+      "nonGoals": [
+        "Agent planning or operating-system isolation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "guardops",
+          "traceops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "harnessops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "guardops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with guardops; no implicit authorization."
+        },
+        {
+          "name": "traceops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with traceops; no implicit authorization."
+        }
+      ],
+      "priority": "P1",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f3f3f5",
+        "lightAccent": "#53546b",
+        "darkBackground": "#1b1b24",
+        "darkAccent": "#c2c3e1"
+      },
+      "glyph": "M17 10H9v44h8M47 10h8v44h-8M25 17l-7 15 7 15M39 17l7 15-7 15M32 25v14",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "sandboxops",
+      "name": "sandboxOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Isolated execution, filesystem and resource enforcement",
+      "tagline": "Contain the blast radius.",
+      "vision": "Provide a bounded, interoperable sandboxOps capability for AI engineering teams.",
+      "scope": [
+        "Isolated execution, filesystem and resource enforcement"
+      ],
+      "nonGoals": [
+        "Policy authoring or unrestricted host access",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "sandboxops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaf6",
+        "lightAccent": "#1b7e59",
+        "darkBackground": "#162d24",
+        "darkAccent": "#98ebcc"
+      },
+      "glyph": "M10 16l22-9 22 9v32l-22 9-22-9zM10 16l22 10 22-10M32 26v31",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "a2aops",
+      "name": "a2aOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Agent-to-agent protocol adapters and delegation envelopes",
+      "tagline": "Coordinate agents across boundaries.",
+      "vision": "Provide a bounded, interoperable a2aOps capability for AI engineering teams.",
+      "scope": [
+        "Agent-to-agent protocol adapters and delegation envelopes"
+      ],
+      "nonGoals": [
+        "Single-agent runtime or MCP tool protocol",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "agentops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "a2aops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "agentops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with agentops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f9effa",
+        "lightAccent": "#761b7e",
+        "darkBackground": "#2b162d",
+        "darkAccent": "#e598eb"
+      },
+      "glyph": "M9 14h17v17H9zM38 33h17v17H38zM29 17h24l-6-6M53 17l-6 6M35 47H11l6-6M11 47l6 6",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "browserops",
+      "name": "browserOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Browser automation, bounded sessions and action evidence",
+      "tagline": "Navigate with controlled intent.",
+      "vision": "Provide a bounded, interoperable browserOps capability for AI engineering teams.",
+      "scope": [
+        "Browser automation, bounded sessions and action evidence"
+      ],
+      "nonGoals": [
+        "CAPTCHA bypass or credential harvesting",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "harnessops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "browserops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "harnessops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with harnessops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f8faef",
+        "lightAccent": "#647819",
+        "darkBackground": "#282d16",
+        "darkAccent": "#daeb98"
+      },
+      "glyph": "M9 11h46v42H9zM9 22h46M15 16h1M21 16h1M28 29l18 9-9 3-3 9z",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "skillops",
+      "name": "skillOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Skill manifests, discovery and versioned invocation contracts",
+      "tagline": "Make capabilities reusable.",
+      "vision": "Provide a bounded, interoperable skillOps capability for AI engineering teams.",
+      "scope": [
+        "Skill manifests, discovery and versioned invocation contracts"
+      ],
+      "nonGoals": [
+        "MCP transport or package marketplace",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "skillops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff5fa",
+        "lightAccent": "#1b4c7e",
+        "darkBackground": "#16212d",
+        "darkAccent": "#98c2eb"
+      },
+      "glyph": "M12 12h16v12h8V12h16v16H40v8h12v16H36V40h-8v12H12V36h12v-8H12z",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "humanops",
+      "name": "humanOps",
+      "category": "Agent Runtime and Execution",
+      "description": "Human review queues, escalation and reviewer evidence",
+      "tagline": "Put people at decision points.",
+      "vision": "Provide a bounded, interoperable humanOps capability for AI engineering teams.",
+      "scope": [
+        "Human review queues, escalation and reviewer evidence"
+      ],
+      "nonGoals": [
+        "Policy evaluation or identity provider implementation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "guardops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "humanops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "guardops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with guardops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeff2",
+        "lightAccent": "#7e1b2f",
+        "darkBackground": "#2d161a",
+        "darkAccent": "#eb98a9"
+      },
+      "glyph": "M32 9a10 10 0 1 0 0 20 10 10 0 0 0 0-20M13 52v-6c0-18 38-18 38 0v6M23 50h18",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "contextops",
+      "name": "contextOps",
+      "category": "Context and Knowledge",
+      "description": "Context assembly, ordering, budgets and provenance",
+      "tagline": "Give models the right context.",
+      "vision": "Provide a bounded, interoperable contextOps capability for AI engineering teams.",
+      "scope": [
+        "Context assembly, ordering, budgets and provenance"
+      ],
+      "nonGoals": [
+        "Retrieval indexing or durable user memory",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "ragops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "contextops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "ragops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with ragops; no implicit authorization."
+        }
+      ],
+      "priority": "P1",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaf0",
+        "lightAccent": "#1b7e23",
+        "darkBackground": "#162d18",
+        "darkAccent": "#98eb9f"
+      },
+      "glyph": "M12 12h40v9H12zM17 27h30v9H17zM23 42h18v10H23z",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "memoryops",
+      "name": "memoryOps",
+      "category": "Context and Knowledge",
+      "description": "Scoped memory persistence, retrieval and expiry",
+      "tagline": "Remember selectively and safely.",
+      "vision": "Provide a bounded, interoperable memoryOps capability for AI engineering teams.",
+      "scope": [
+        "Scoped memory persistence, retrieval and expiry"
+      ],
+      "nonGoals": [
+        "Unbounded recording or context-window assembly",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "memoryops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f3effa",
+        "lightAccent": "#401b7e",
+        "darkBackground": "#1e162d",
+        "darkAccent": "#b898eb"
+      },
+      "glyph": "M13 17h38v30H13zM22 24h20v16H22zM20 9v8M32 9v8M44 9v8M20 47v8M32 47v8M44 47v8M5 25h8M5 39h8M51 25h8M51 39h8",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "promptops",
+      "name": "promptOps",
+      "category": "Context and Knowledge",
+      "description": "Prompt templates, versioning, variables and rendering",
+      "tagline": "Version intent, not just text.",
+      "vision": "Provide a bounded, interoperable promptOps capability for AI engineering teams.",
+      "scope": [
+        "Prompt templates, versioning, variables and rendering"
+      ],
+      "nonGoals": [
+        "Evaluation scoring or authorization",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "promptops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faf7ef",
+        "lightAccent": "#7e5d1b",
+        "darkBackground": "#2d2516",
+        "darkAccent": "#ebd098"
+      },
+      "glyph": "M9 13h46v30H29L18 53V43H9zM17 23l7 5-7 5M30 33h16",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "knowledgeops",
+      "name": "knowledgeOps",
+      "category": "Context and Knowledge",
+      "description": "Knowledge graphs, entity relations and source lineage",
+      "tagline": "Organize knowledge for machines.",
+      "vision": "Provide a bounded, interoperable knowledgeOps capability for AI engineering teams.",
+      "scope": [
+        "Knowledge graphs, entity relations and source lineage"
+      ],
+      "nonGoals": [
+        "Vector database operation or document parsing",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "knowledgeops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effafa",
+        "lightAccent": "#1b7e7a",
+        "darkBackground": "#162d2c",
+        "darkAccent": "#98ebe8"
+      },
+      "glyph": "M32 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12M11 40a6 6 0 1 0 0 12 6 6 0 0 0 0-12M53 40a6 6 0 1 0 0 12 6 6 0 0 0 0-12M29 21L14 40M35 21l15 19M17 46h30",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "vectorops",
+      "name": "vectorOps",
+      "category": "Context and Knowledge",
+      "description": "Vector index adapters, similarity and metadata filters",
+      "tagline": "Index meaning with precision.",
+      "vision": "Provide a bounded, interoperable vectorOps capability for AI engineering teams.",
+      "scope": [
+        "Vector index adapters, similarity and metadata filters"
+      ],
+      "nonGoals": [
+        "Embedding model serving or full RAG pipeline",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "vectorops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeff8",
+        "lightAccent": "#7e1b65",
+        "darkBackground": "#2d1627",
+        "darkAccent": "#eb98d6"
+      },
+      "glyph": "M12 53V12M12 53h42M12 53l35-35M34 18h13v13M24 39l9-10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "documentops",
+      "name": "documentOps",
+      "category": "Context and Knowledge",
+      "description": "Parsing, layout extraction and document normalization",
+      "tagline": "Turn documents into structured evidence.",
+      "vision": "Provide a bounded, interoperable documentOps capability for AI engineering teams.",
+      "scope": [
+        "Parsing, layout extraction and document normalization"
+      ],
+      "nonGoals": [
+        "Knowledge graph or general search service",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "documentops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#fff5ed",
+        "lightAccent": "#a34f27",
+        "darkBackground": "#2c1c16",
+        "darkAccent": "#f5b08b"
+      },
+      "glyph": "M15 8h23l11 11v37H15zM38 8v12h11M22 29h20M22 37h20M22 45h14",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "modelops",
+      "name": "modelOps",
+      "category": "Models and Compute",
+      "description": "Model metadata, capability registry and selection constraints",
+      "tagline": "Choose models with confidence.",
+      "vision": "Provide a bounded, interoperable modelOps capability for AI engineering teams.",
+      "scope": [
+        "Model metadata, capability registry and selection constraints"
+      ],
+      "nonGoals": [
+        "Inference serving or gateway traffic routing",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "modelops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff1fa",
+        "lightAccent": "#1b2b7e",
+        "darkBackground": "#16192d",
+        "darkAccent": "#98a6eb"
+      },
+      "glyph": "M10 32l22-22 22 22-22 22zM10 32h44M32 10v44",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "inferenceops",
+      "name": "inferenceOps",
+      "category": "Models and Compute",
+      "description": "Inference adapter contracts, batching and serving health",
+      "tagline": "Serve predictions reliably.",
+      "vision": "Provide a bounded, interoperable inferenceOps capability for AI engineering teams.",
+      "scope": [
+        "Inference adapter contracts, batching and serving health"
+      ],
+      "nonGoals": [
+        "Training or GPU cluster provisioning",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "modelops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "inferenceops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "modelops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with modelops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faf1ef",
+        "lightAccent": "#7e271b",
+        "darkBackground": "#2d1916",
+        "darkAccent": "#eba398"
+      },
+      "glyph": "M13 16h19l19 16-19 16H13zM22 32h18M34 26l6 6-6 6",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "finetuneops",
+      "name": "fineTuneOps",
+      "category": "Models and Compute",
+      "description": "Fine-tuning job contracts, dataset provenance and artifacts",
+      "tagline": "Adapt models with discipline.",
+      "vision": "Provide a bounded, interoperable fineTuneOps capability for AI engineering teams.",
+      "scope": [
+        "Fine-tuning job contracts, dataset provenance and artifacts"
+      ],
+      "nonGoals": [
+        "Dataset profiling or inference service",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "dataops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "finetuneops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "dataops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with dataops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaf4",
+        "lightAccent": "#1b7e45",
+        "darkBackground": "#162d1f",
+        "darkAccent": "#98ebbb"
+      },
+      "glyph": "M12 16h40M12 32h40M12 48h40M23 11v10M41 27v10M29 43v10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "localops",
+      "name": "localOps",
+      "category": "Models and Compute",
+      "description": "Local model runtime adapters and device constraints",
+      "tagline": "Keep intelligence close.",
+      "vision": "Provide a bounded, interoperable localOps capability for AI engineering teams.",
+      "scope": [
+        "Local model runtime adapters and device constraints"
+      ],
+      "nonGoals": [
+        "Edge fleet management or training",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "modelops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "localops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "modelops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with modelops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f7effa",
+        "lightAccent": "#621b7e",
+        "darkBackground": "#26162d",
+        "darkAccent": "#d398eb"
+      },
+      "glyph": "M9 12h46v34H9zM22 54h20M32 46v8M20 24l7 6-7 6M33 36h10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "edgeops",
+      "name": "edgeOps",
+      "category": "Models and Compute",
+      "description": "Edge packaging, connectivity and device rollout contracts",
+      "tagline": "Deploy intelligence near the source.",
+      "vision": "Provide a bounded, interoperable edgeOps capability for AI engineering teams.",
+      "scope": [
+        "Edge packaging, connectivity and device rollout contracts"
+      ],
+      "nonGoals": [
+        "Cloud GPU scheduling or local chat UI",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "edgeops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#fafaef",
+        "lightAccent": "#757519",
+        "darkBackground": "#2d2d16",
+        "darkAccent": "#ebeb98"
+      },
+      "glyph": "M32 9l8 14H24zM9 42l8-14 8 14zM39 42l8-14 8 14zM25 42h14M20 29l8-10M44 29l-8-10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "gpuops",
+      "name": "gpuOps",
+      "category": "Models and Compute",
+      "description": "Accelerator inventory, quotas and scheduling adapters",
+      "tagline": "Make compute capacity count.",
+      "vision": "Provide a bounded, interoperable gpuOps capability for AI engineering teams.",
+      "scope": [
+        "Accelerator inventory, quotas and scheduling adapters"
+      ],
+      "nonGoals": [
+        "Model training algorithms or inference API",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "gpuops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff7fa",
+        "lightAccent": "#1b617e",
+        "darkBackground": "#16262d",
+        "darkAccent": "#98d3eb"
+      },
+      "glyph": "M9 12h46v36H9zM16 20h30v20H16zM23 25h6v10h-6zM34 25h6v10h-6zM16 48v7M25 48v7M34 48v7M43 48v7",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "cacheops",
+      "name": "cacheOps",
+      "category": "Models and Compute",
+      "description": "Cache keys, invalidation and tenant-aware reuse",
+      "tagline": "Reuse work without losing correctness.",
+      "vision": "Provide a bounded, interoperable cacheOps capability for AI engineering teams.",
+      "scope": [
+        "Cache keys, invalidation and tenant-aware reuse"
+      ],
+      "nonGoals": [
+        "Semantic memory or persistent knowledge graph",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "cacheops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeff4",
+        "lightAccent": "#7e1b44",
+        "darkBackground": "#2d161f",
+        "darkAccent": "#eb98bb"
+      },
+      "glyph": "M14 17h36v30H14zM14 27h36M14 37h36M19 22h1M19 32h1M19 42h1M6 32h8M50 32h8",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "securityops",
+      "name": "securityOps",
+      "category": "Security and Trust",
+      "description": "Threat modeling, security control inventory and findings",
+      "tagline": "Defend the whole AI surface.",
+      "vision": "Provide a bounded, interoperable securityOps capability for AI engineering teams.",
+      "scope": [
+        "Threat modeling, security control inventory and findings"
+      ],
+      "nonGoals": [
+        "Policy decision runtime or red-team campaign execution",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "securityops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f1faef",
+        "lightAccent": "#277e1b",
+        "darkBackground": "#182d16",
+        "darkAccent": "#a2eb98"
+      },
+      "glyph": "M17 28v-8a15 15 0 0 1 30 0v8M12 28h40v26H12zM32 38v8",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "policyops",
+      "name": "policyOps",
+      "category": "Security and Trust",
+      "description": "Policy authoring, versioning and decision contracts",
+      "tagline": "Express rules as enforceable contracts.",
+      "vision": "Provide a bounded, interoperable policyOps capability for AI engineering teams.",
+      "scope": [
+        "Policy authoring, versioning and decision contracts"
+      ],
+      "nonGoals": [
+        "Tool execution or human queue UI",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "policyops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f1effa",
+        "lightAccent": "#2c1b7e",
+        "darkBackground": "#1a162d",
+        "darkAccent": "#a698eb"
+      },
+      "glyph": "M17 9h30v46H17zM23 20h18M23 30h18M23 40h10M39 44l4 4 10-10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "identityops",
+      "name": "identityOps",
+      "category": "Security and Trust",
+      "description": "Principal, service identity and delegation adapters",
+      "tagline": "Know who can act.",
+      "vision": "Provide a bounded, interoperable identityOps capability for AI engineering teams.",
+      "scope": [
+        "Principal, service identity and delegation adapters"
+      ],
+      "nonGoals": [
+        "Policy authoring or credential storage as a service",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "identityops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faf4ef",
+        "lightAccent": "#7e491b",
+        "darkBackground": "#2d2016",
+        "darkAccent": "#ebbf98"
+      },
+      "glyph": "M9 14h46v36H9zM24 22a6 6 0 1 0 0 12 6 6 0 0 0 0-12M16 44c0-10 16-10 16 0M39 26h9M39 34h9",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "privacyops",
+      "name": "privacyOps",
+      "category": "Security and Trust",
+      "description": "Data classification, redaction and retention controls",
+      "tagline": "Minimize what intelligence exposes.",
+      "vision": "Provide a bounded, interoperable privacyOps capability for AI engineering teams.",
+      "scope": [
+        "Data classification, redaction and retention controls"
+      ],
+      "nonGoals": [
+        "Anonymity guarantees or audit-log storage",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "privacyops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaf8",
+        "lightAccent": "#1b7e66",
+        "darkBackground": "#162d27",
+        "darkAccent": "#98ebd7"
+      },
+      "glyph": "M8 32c12-20 36-20 48 0-12 20-36 20-48 0M32 24a8 8 0 1 0 0 16 8 8 0 0 0 0-16M10 54L54 10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "auditops",
+      "name": "auditOps",
+      "category": "Security and Trust",
+      "description": "Audit event contracts, integrity and evidence export",
+      "tagline": "Preserve accountable records.",
+      "vision": "Provide a bounded, interoperable auditOps capability for AI engineering teams.",
+      "scope": [
+        "Audit event contracts, integrity and evidence export"
+      ],
+      "nonGoals": [
+        "Performance tracing or regulatory certification",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "auditops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeffa",
+        "lightAccent": "#7e1b7a",
+        "darkBackground": "#2d162c",
+        "darkAccent": "#eb98e8"
+      },
+      "glyph": "M14 10h36v44H14zM23 20h18M23 30h18M23 40h11M39 44l4 4 11-11",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "riskops",
+      "name": "riskOps",
+      "category": "Security and Trust",
+      "description": "Risk registers, classifications and decision evidence",
+      "tagline": "Make risk visible before action.",
+      "vision": "Provide a bounded, interoperable riskOps capability for AI engineering teams.",
+      "scope": [
+        "Risk registers, classifications and decision evidence"
+      ],
+      "nonGoals": [
+        "Enforcement or automatic risk acceptance",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "riskops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f7faef",
+        "lightAccent": "#5b7b1a",
+        "darkBackground": "#252d16",
+        "darkAccent": "#cfeb98"
+      },
+      "glyph": "M32 9l25 45H7zM32 25v12M32 44h.1",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "redteamops",
+      "name": "redTeamOps",
+      "category": "Security and Trust",
+      "description": "Authorized adversarial test campaigns and findings",
+      "tagline": "Find weaknesses before release.",
+      "vision": "Provide a bounded, interoperable redTeamOps capability for AI engineering teams.",
+      "scope": [
+        "Authorized adversarial test campaigns and findings"
+      ],
+      "nonGoals": [
+        "Unauthorized target testing or exploit deployment",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "evalops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "redteamops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "evalops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with evalops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff3fa",
+        "lightAccent": "#1b407e",
+        "darkBackground": "#161e2d",
+        "darkAccent": "#98b7eb"
+      },
+      "glyph": "M32 10a22 22 0 1 0 0 44 22 22 0 0 0 0-44M32 20a12 12 0 1 0 0 24 12 12 0 0 0 0-24M32 28v8M28 32h8M32 4v10M32 50v10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "supplychainops",
+      "name": "supplyChainOps",
+      "category": "Security and Trust",
+      "description": "Dependency provenance, SBOM and artifact verification",
+      "tagline": "Verify what enters the build.",
+      "vision": "Provide a bounded, interoperable supplyChainOps capability for AI engineering teams.",
+      "scope": [
+        "Dependency provenance, SBOM and artifact verification"
+      ],
+      "nonGoals": [
+        "General runtime security or automatic release approval",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "supplychainops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeff0",
+        "lightAccent": "#7e1b23",
+        "darkBackground": "#2d1617",
+        "darkAccent": "#eb989f"
+      },
+      "glyph": "M10 18l12-7 12 7v14l-12 7-12-7zM34 32l12-7 12 7v14l-12 7-12-7zM25 36l15-9",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "testops",
+      "name": "testOps",
+      "category": "Quality and Improvement",
+      "description": "Test orchestration, fixtures and failure reproduction",
+      "tagline": "Test behavior beyond the happy path.",
+      "vision": "Provide a bounded, interoperable testOps capability for AI engineering teams.",
+      "scope": [
+        "Test orchestration, fixtures and failure reproduction"
+      ],
+      "nonGoals": [
+        "LLM scoring or benchmark rankings",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "testops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaf2",
+        "lightAccent": "#1b7e30",
+        "darkBackground": "#162d1a",
+        "darkAccent": "#98ebaa"
+      },
+      "glyph": "M20 9h24M25 9v15L11 49c-2 4 2 6 6 6h30c4 0 8-2 6-6L39 24V9M18 41h28M26 44l5 5 9-11",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "benchmarkops",
+      "name": "benchmarkOps",
+      "category": "Quality and Improvement",
+      "description": "Repeatable benchmark suites and comparison manifests",
+      "tagline": "Compare systems on equal terms.",
+      "vision": "Provide a bounded, interoperable benchmarkOps capability for AI engineering teams.",
+      "scope": [
+        "Repeatable benchmark suites and comparison manifests"
+      ],
+      "nonGoals": [
+        "Live leaderboard claims without evidence",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "evalops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "benchmarkops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "evalops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with evalops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f5effa",
+        "lightAccent": "#4d1b7e",
+        "darkBackground": "#21162d",
+        "darkAccent": "#c298eb"
+      },
+      "glyph": "M10 53V35h9v18M27 53V23h9v30M44 53V11h9v42M8 53h48",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "feedbackops",
+      "name": "feedbackOps",
+      "category": "Quality and Improvement",
+      "description": "Feedback collection, categorization and triage",
+      "tagline": "Turn feedback into actionable signals.",
+      "vision": "Provide a bounded, interoperable feedbackOps capability for AI engineering teams.",
+      "scope": [
+        "Feedback collection, categorization and triage"
+      ],
+      "nonGoals": [
+        "Automatic learning or policy updates",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "feedbackops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faf8ef",
+        "lightAccent": "#7e6a1b",
+        "darkBackground": "#2d2816",
+        "darkAccent": "#ebda98"
+      },
+      "glyph": "M10 12h44v30H31L18 53V42h-8zM20 27h24M37 20l7 7-7 7",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "learningops",
+      "name": "learningOps",
+      "category": "Quality and Improvement",
+      "description": "Feedback-driven improvement proposals and evaluation gates",
+      "tagline": "Improve from verified outcomes.",
+      "vision": "Provide a bounded, interoperable learningOps capability for AI engineering teams.",
+      "scope": [
+        "Feedback-driven improvement proposals and evaluation gates"
+      ],
+      "nonGoals": [
+        "Unreviewed self-modification or fine-tuning service",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "feedbackops",
+          "evalops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "learningops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "feedbackops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with feedbackops; no implicit authorization."
+        },
+        {
+          "name": "evalops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with evalops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff9fa",
+        "lightAccent": "#1b757e",
+        "darkBackground": "#162b2d",
+        "darkAccent": "#98e4eb"
+      },
+      "glyph": "M13 46a22 22 0 1 1 37-4M13 46V33M13 46h13M26 31l6-6 6 6M32 25v18",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "simulationops",
+      "name": "simulationOps",
+      "category": "Quality and Improvement",
+      "description": "Scenario simulation, replay and synthetic environments",
+      "tagline": "Rehearse before real execution.",
+      "vision": "Provide a bounded, interoperable simulationOps capability for AI engineering teams.",
+      "scope": [
+        "Scenario simulation, replay and synthetic environments"
+      ],
+      "nonGoals": [
+        "Real external effects or production execution",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "simulationops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeff6",
+        "lightAccent": "#7e1b58",
+        "darkBackground": "#2d1624",
+        "darkAccent": "#eb98cc"
+      },
+      "glyph": "M10 12h44v40H10zM10 22h44M16 40l8-10 10 12 13-13M41 29h6v6",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "syntheticops",
+      "name": "syntheticOps",
+      "category": "Quality and Improvement",
+      "description": "Synthetic dataset generation, constraints and provenance",
+      "tagline": "Generate data with a purpose.",
+      "vision": "Provide a bounded, interoperable syntheticOps capability for AI engineering teams.",
+      "scope": [
+        "Synthetic dataset generation, constraints and provenance"
+      ],
+      "nonGoals": [
+        "Privacy guarantees or evaluation verdicts",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "dataops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "syntheticops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "dataops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with dataops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f3faef",
+        "lightAccent": "#3b7e1b",
+        "darkBackground": "#1d2d16",
+        "darkAccent": "#b3eb98"
+      },
+      "glyph": "M32 8l4 15 15 4-15 4-4 15-4-15-15-4 15-4zM47 42v14M40 49h14M12 42v10M7 47h10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "gatewayops",
+      "name": "gatewayOps",
+      "category": "Delivery and Economics",
+      "description": "Model API gateway, traffic policy and routing adapters",
+      "tagline": "Route intelligence with control.",
+      "vision": "Provide a bounded, interoperable gatewayOps capability for AI engineering teams.",
+      "scope": [
+        "Model API gateway, traffic policy and routing adapters"
+      ],
+      "nonGoals": [
+        "Inference engine or tool authorization",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "modelops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "gatewayops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "modelops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with modelops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff0fa",
+        "lightAccent": "#1b1e7e",
+        "darkBackground": "#16162d",
+        "darkAccent": "#989beb"
+      },
+      "glyph": "M12 53V12h40v41M24 53V23h16v30M7 32h18M19 26l6 6-6 6M40 32h17",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "deployops",
+      "name": "deployOps",
+      "category": "Delivery and Economics",
+      "description": "Deployment plans, rollout and rollback adapters",
+      "tagline": "Release with evidence.",
+      "vision": "Provide a bounded, interoperable deployOps capability for AI engineering teams.",
+      "scope": [
+        "Deployment plans, rollout and rollback adapters"
+      ],
+      "nonGoals": [
+        "Paid infrastructure provisioning without approval",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "deployops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eefaf8",
+        "lightAccent": "#087365",
+        "darkBackground": "#102c29",
+        "darkAccent": "#70e7d0"
+      },
+      "glyph": "M32 8c-11 8-15 19-15 33h30C47 27 43 16 32 8zM26 23h12M21 41l-7 12 12-5M43 41l7 12-12-5M32 44v12",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "costops",
+      "name": "costOps",
+      "category": "Delivery and Economics",
+      "description": "Usage metering, cost estimates and budget signals",
+      "tagline": "Make every token accountable.",
+      "vision": "Provide a bounded, interoperable costOps capability for AI engineering teams.",
+      "scope": [
+        "Usage metering, cost estimates and budget signals"
+      ],
+      "nonGoals": [
+        "Billing settlement or payment processing",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "costops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaf5",
+        "lightAccent": "#1b7e51",
+        "darkBackground": "#162d22",
+        "darkAccent": "#98ebc6"
+      },
+      "glyph": "M32 9a23 23 0 1 0 0 46 23 23 0 0 0 0-46M24 23h16M24 23v10h16v10H24M32 18v30",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "paymentops",
+      "name": "paymentOps",
+      "category": "Delivery and Economics",
+      "description": "Payment intent and reconciliation contracts",
+      "tagline": "Make AI transactions auditable.",
+      "vision": "Provide a bounded, interoperable paymentOps capability for AI engineering teams.",
+      "scope": [
+        "Payment intent and reconciliation contracts"
+      ],
+      "nonGoals": [
+        "Custody, card processing or unauthorized spending",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "paymentops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f9effa",
+        "lightAccent": "#6e1b7e",
+        "darkBackground": "#29162d",
+        "darkAccent": "#de98eb"
+      },
+      "glyph": "M8 15h48v34H8zM8 24h48M15 40h12M38 40h11",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "registryops",
+      "name": "registryOps",
+      "category": "Delivery and Economics",
+      "description": "Artifact metadata, versions and provenance registry",
+      "tagline": "Discover trusted artifacts.",
+      "vision": "Provide a bounded, interoperable registryOps capability for AI engineering teams.",
+      "scope": [
+        "Artifact metadata, versions and provenance registry"
+      ],
+      "nonGoals": [
+        "Marketplace commerce or MCP tool protocol",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "registryops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f9faef",
+        "lightAccent": "#6b7719",
+        "darkBackground": "#2a2d16",
+        "darkAccent": "#e1eb98"
+      },
+      "glyph": "M11 12h42v12H11zM11 26h42v12H11zM11 40h42v12H11zM18 18h8M18 32h8M18 46h8",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "marketplaceops",
+      "name": "marketplaceOps",
+      "category": "Delivery and Economics",
+      "description": "Catalog discovery, publisher metadata and compatibility",
+      "tagline": "Discover capabilities with confidence.",
+      "vision": "Provide a bounded, interoperable marketplaceOps capability for AI engineering teams.",
+      "scope": [
+        "Catalog discovery, publisher metadata and compatibility"
+      ],
+      "nonGoals": [
+        "Payment custody or automatic installation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "registryops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "marketplaceops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "registryops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with registryops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#eff6fa",
+        "lightAccent": "#1b547e",
+        "darkBackground": "#16232d",
+        "darkAccent": "#98c8eb"
+      },
+      "glyph": "M11 25h42v29H11zM8 25l5-14h38l5 14M8 25c0 8 12 8 12 0 0 8 12 8 12 0 0 8 12 8 12 0 0 8 12 8 12 0M26 54V39h12v15",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "connectorops",
+      "name": "connectorOps",
+      "category": "Delivery and Economics",
+      "description": "External service adapter schemas and scoped transport",
+      "tagline": "Connect systems through contracts.",
+      "vision": "Provide a bounded, interoperable connectorOps capability for AI engineering teams.",
+      "scope": [
+        "External service adapter schemas and scoped transport"
+      ],
+      "nonGoals": [
+        "MCP protocol governance or browser automation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "connectorops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faeff2",
+        "lightAccent": "#7e1b37",
+        "darkBackground": "#2d161c",
+        "darkAccent": "#eb98b0"
+      },
+      "glyph": "M13 20h20v24H13zM20 9v11M27 9v11M23 44v11M33 32h14M47 22v20M47 26h9M47 38h9",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "codeops",
+      "name": "codeOps",
+      "category": "Delivery and Economics",
+      "description": "Code change proposals, test evidence and review handoff",
+      "tagline": "Ship code with controlled change.",
+      "vision": "Provide a bounded, interoperable codeOps capability for AI engineering teams.",
+      "scope": [
+        "Code change proposals, test evidence and review handoff"
+      ],
+      "nonGoals": [
+        "Unreviewed merges or arbitrary shell execution",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "harnessops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "codeops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "harnessops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with harnessops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#effaef",
+        "lightAccent": "#1b7e1b",
+        "darkBackground": "#162d16",
+        "darkAccent": "#98eb99"
+      },
+      "glyph": "M24 17L9 32l15 15M40 17l15 15-15 15M35 12L29 52",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "voiceops",
+      "name": "voiceOps",
+      "category": "Multimodal Experience",
+      "description": "Speech input/output adapters and session boundaries",
+      "tagline": "Make voice interactions trustworthy.",
+      "vision": "Provide a bounded, interoperable voiceOps capability for AI engineering teams.",
+      "scope": [
+        "Speech input/output adapters and session boundaries"
+      ],
+      "nonGoals": [
+        "Biometric identification or general multimodal fusion",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "voiceops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#f3effa",
+        "lightAccent": "#381b7e",
+        "darkBackground": "#1c162d",
+        "darkAccent": "#b198eb"
+      },
+      "glyph": "M24 11h16v27a8 8 0 0 1-16 0zM15 32v6a17 17 0 0 0 34 0v-6M32 55v4M22 59h20",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    },
+    {
+      "id": "multimodalops",
+      "name": "multimodalOps",
+      "category": "Multimodal Experience",
+      "description": "Typed image, audio and text input/output composition",
+      "tagline": "Unify signals without losing provenance.",
+      "vision": "Provide a bounded, interoperable multimodalOps capability for AI engineering teams.",
+      "scope": [
+        "Typed image, audio and text input/output composition"
+      ],
+      "nonGoals": [
+        "Speech engine or document parser implementation",
+        "No unapproved production deployment or unsupported certification"
+      ],
+      "dependencies": {
+        "mandatory": [
+          "documentops"
+        ],
+        "optional": []
+      },
+      "contracts": [
+        {
+          "name": "multimodalops.evidence.v1",
+          "status": "proposed",
+          "description": "Versioned, bounded input/output evidence with provenance and explicit failure state; no authority conveyed by model output."
+        },
+        {
+          "name": "documentops.adapter.v1",
+          "status": "proposed",
+          "description": "Explicit scoped adapter boundary with documentops; no implicit authorization."
+        }
+      ],
+      "priority": "P2",
+      "maturity": "Scaffolded",
+      "phases": [
+        "Scaffold and smoke test",
+        "Define product-specific contract and threat model",
+        "Implement bounded synthetic vertical slice",
+        "Negative tests and interoperability",
+        "Scoped acceptance; separate release authorization"
+      ],
+      "palette": {
+        "lightBackground": "#faf6ef",
+        "lightAccent": "#7e551b",
+        "darkBackground": "#2d2316",
+        "darkAccent": "#ebc998"
+      },
+      "glyph": "M10 10h20v20H10zM36 10h18v20H36zM10 36h20v18H10zM36 36h18v18H36zM14 25l7-9 5 9M40 23h10M14 45h12M45 40v10",
+      "availability": "Not publicly available",
+      "repositoryUrl": null,
+      "documentationUrl": null,
+      "websiteUrl": null,
+      "releaseAuthorized": false,
+      "evidence": "Restricted scaffold attestation"
+    }
+  ]
+}
