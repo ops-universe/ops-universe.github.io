@@ -16,6 +16,8 @@ for(const p of data.products){
 }
 assert.equal(data.products.filter(p=>p.repositoryUrl).length,7);
 assert.equal([...html.matchAll(/data-catalog-domain="/g)].length,8);
+assert.equal([...html.matchAll(/data-domain-tile="/g)].length,data.categories.length);
+assert.equal([...html.matchAll(/data-catalog-collection="grid"/g)].length,data.categories.length);
 const home=readFileSync('dist/index.html','utf8');
 const homeIds=[...home.matchAll(/data-home-product-id="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(homeIds.length,data.products.length);
