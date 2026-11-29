@@ -13,3 +13,7 @@ Home: foundation rows, principles, stats and loading, terminal, orbit, trust/dec
 
 ## Acceptance
 Compare pinned baseline and candidate rendered content, links, metadata and screenshot evidence using identical snapshot and offline network. Verify all routes at requested viewports across six themes, plus 51 detail states. Existing catalog gates remain. Automated checks are not a manual screen-reader audit or blanket WCAG certification.
+
+## Visible hierarchy refinement
+
+The first release intentionally unified implementation but before/after evidence showed the catalog and editorial cards were visually too similar. The follow-up uses canonical product-colored top rails, vertical identity headers, more prominent product titles, separated status/source footers, stronger theme-derived surface contrast, domain icon containers and structured directory/editorial headers. No new content, colors, routes or actions. Computed-style assertions verify the catalog hierarchy at all existing viewport/theme combinations in addition to the original acceptance matrix.

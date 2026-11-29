@@ -161,7 +161,7 @@ export function BlogPost() {
           </h2>
           <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
             {related.map((p) => (
-              <Link key={p.slug} to={`/blog/${p.slug}`} className="ops-card ops-card-interactive ops-card-lift group flex flex-col p-6">
+              <Link key={p.slug} to={`/blog/${p.slug}`} className="ops-card ops-card-editorial ops-card-editorial-feature ops-card-interactive ops-card-lift group flex flex-col p-6">
                 <span className="font-mono text-xs text-muted">{p.tags.map((t) => `#${t}`).join(' ')}</span>
                 <span className="mt-3 text-lg font-semibold text-ink">{p.title}</span>
                 <span className="mt-2 text-sm text-muted">{p.excerpt}</span>

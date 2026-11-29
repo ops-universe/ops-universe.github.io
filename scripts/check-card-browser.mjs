@@ -66,6 +66,13 @@ try{
     }
     check(metrics.cardOverflow.length===0,'Card overflow '+p+' '+palette+' '+mode+' '+width+' '+metrics.cardOverflow.join('|'));
     check(metrics.cards>0,'No migrated cards '+p);
+    if(p==='/projects'){
+     const sample=await page.locator('[data-product-id="evalops"] [data-catalog-item="grid"]').evaluate(e=>{
+      const header=e.querySelector('.ops-card-header'),footer=e.querySelector('.ops-card-footer'),title=e.querySelector('.ops-card-title');
+      return {accent:parseFloat(getComputedStyle(e).borderTopWidth),flow:getComputedStyle(header).flexDirection,footer:getComputedStyle(footer).display,title:parseFloat(getComputedStyle(title).fontSize),surface:getComputedStyle(e).backgroundColor,footerSurface:getComputedStyle(footer).backgroundColor};
+     });
+     check(sample.accent>=3&&sample.flow==='column'&&sample.footer==='grid'&&sample.title>=18&&sample.surface!==sample.footerSurface,'Catalog visual hierarchy absent '+palette+' '+mode+' '+width);
+    }
     report.responsive.push({route:p,palette,mode,width,...metrics});
     if(palette==='aurora'&&mode==='dark'&&(width===360||width===1440)){
      await old.setViewportSize({width,height:900});

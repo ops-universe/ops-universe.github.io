@@ -20,8 +20,8 @@ export function HomeCatalog() {
    {catalog.categories.map((domain,index)=>{
     const id='home-domain-'+index;
     const items=catalog.products.filter(p=>p.category===domain.name);
-    return <section key={domain.name} data-home-catalog-domain={domain.name} aria-labelledby={id} className="ops-card min-w-0 p-4 sm:p-5">
-     <div className="flex flex-wrap items-start justify-between gap-2 border-b border-line pb-4">
+    return <section key={domain.name} data-home-catalog-domain={domain.name} aria-labelledby={id} className="ops-card ops-card-directory min-w-0">
+     <div className="ops-card-header flex flex-wrap items-start justify-between gap-2 border-b border-line">
       <div className="min-w-0"><p className="font-mono text-xs text-muted">DOMAIN {String(index+1).padStart(2,'0')} · {items.length} products</p><h3 id={id} className="mt-1 text-lg font-semibold tracking-tight text-ink">{domain.name}</h3></div>
       <Link to={'/projects?category='+encodeURIComponent(domain.name)} aria-label={'Browse '+domain.name} className="inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-ink hover:bg-elevated focus-visible:ring-2 focus-visible:ring-accent">Browse <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></Link>
      </div>
