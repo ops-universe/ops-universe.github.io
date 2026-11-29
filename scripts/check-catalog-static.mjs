@@ -16,4 +16,10 @@ for(const p of data.products){
 }
 assert.equal(data.products.filter(p=>p.repositoryUrl).length,7);
 assert.equal([...html.matchAll(/data-catalog-domain="/g)].length,8);
-console.log('51 static identities, 8 domains, no restricted links');
+const home=readFileSync('dist/index.html','utf8');
+const homeIds=[...home.matchAll(/data-home-product-id="([^"]+)"/g)].map(x=>x[1]);
+assert.equal(homeIds.length,data.products.length);
+assert.deepEqual(new Set(homeIds),new Set(data.products.map(p=>p.id)));
+assert.equal([...home.matchAll(/data-home-catalog-domain="/g)].length,data.categories.length);
+for(const p of data.products)if(!p.repositoryUrl)assert.ok(!home.includes('href="https://github.com/ops-universe/'+p.name+'"'));
+console.log('51 static identities on homepage and catalog, 8 domains each, no restricted links');

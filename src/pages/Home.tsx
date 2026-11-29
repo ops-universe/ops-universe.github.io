@@ -1,19 +1,18 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, Ban, Boxes, CheckCircle2, Code2, FileCheck2, GitFork, History, PlayCircle, Star, UserCheck, Users } from 'lucide-react';
 import { useMemo, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { DataSourceBadge } from '@/components/Badges';
 import { Button } from '@/components/Button';
 import { HeroTerminal } from '@/components/HeroTerminal';
 import { Marquee } from '@/components/Marquee';
 import { GlassCubes } from '@/components/motion/GlassCubes';
-import { HorizontalGallery } from '@/components/motion/HorizontalGallery';
 import { IridescentOrb } from '@/components/motion/IridescentOrb';
 import { IsometricStack } from '@/components/motion/IsometricStack';
 import { OrbitCards, SpinningBadge, type OrbitItem } from '@/components/motion/OrbitCards';
 import { PhysicsDrop, type DropSpec } from '@/components/motion/PhysicsDrop';
 import { ScrollStatement } from '@/components/motion/ScrollStatement';
-import { ProjectCard, ProjectCardSkeleton } from '@/components/ProjectCard';
+import { HomeCatalog } from '@/components/HomeCatalog';
 import { Reveal, Stagger, staggerItem } from '@/components/Reveal';
 import { SectionHeading } from '@/components/SectionHeading';
 import { StatCounter } from '@/components/StatCounter';
@@ -23,7 +22,6 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useOrgData } from '@/hooks/useOrgData';
 import { timeAgo } from '@/lib/format';
 import { fetchOrgContributors } from '@/lib/github';
-import { mergeProjects } from '@/lib/projects';
 import { site } from '@/lib/site';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -120,7 +118,7 @@ function Hero() {
 
           <motion.div {...rise(0.65)} className="mt-9 flex flex-wrap gap-3">
             <Button to="/projects" magnetic>
-              Explore projects
+              Explore all Ops products
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Button>
             <Button onClick={() => document.getElementById('pattern')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })} variant="secondary" magnetic>
@@ -376,42 +374,6 @@ function TrustBoundary() {
   );
 }
 
-function Ecosystem() {
-  const state = useOrgData();
-  const navigate = useNavigate();
-  const projects = useMemo(() => (state.data ? mergeProjects(state.data.repos) : []), [state.data]);
-  const open = (name: string) => navigate(`/projects?open=${encodeURIComponent(name)}`);
-
-  const header = (
-    <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-      <SectionHeading
-        eyebrow="The ecosystem"
-        title={
-          <span id="ecosystem-title">
-            Every repository, <span className="font-accent text-gradient">in one sweep.</span>
-          </span>
-        }
-      >
-        Explore 51 canonical products across eight domains. Public repository metadata is enriched from GitHub.
-      </SectionHeading>
-      <Reveal className="flex items-center gap-4">
-        <DataSourceBadge loading={state.status === 'loading'} source={state.data?.source} fetchedAt={state.data?.fetchedAt} />
-        <Link to="/projects" className="group inline-flex items-center gap-2 whitespace-nowrap text-sm text-ink">
-          <span className="link-underline">All 51 products</span>
-          <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </Link>
-      </Reveal>
-    </div>
-  );
-
-  const items =
-    state.status === 'loading'
-      ? Array.from({ length: 5 }, (_, i) => <ProjectCardSkeleton key={i} />)
-      : projects.filter(p=>p.meta.featured).map((p) => <ProjectCard key={p.meta.name} project={p} onOpen={open} />);
-
-  return <HorizontalGallery label="The ecosystem" header={header} items={items} />;
-}
-
 const DROP: DropSpec[] = [
   { kind: 'chip', size: 104, label: 'policy', glow: 1 },
   { kind: 'sphere', size: 88, glow: 2 },
@@ -486,11 +448,11 @@ export function Home() {
           footnote="Paraphrased from the organization profile and ops-standards."
         />
       </div>
+      <HomeCatalog />
       <WhatWeBuild />
       <Principles />
       <Stats />
       <TrustBoundary />
-      <Ecosystem />
       <CallToAction />
     </>
   );

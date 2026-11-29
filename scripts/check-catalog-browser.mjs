@@ -15,6 +15,27 @@ try{
  const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce',colorScheme:'dark'});
  const page=await context.newPage();
  await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4173/')?route.continue():route.abort());
+ await page.goto('http://127.0.0.1:4173/');
+ const home=page.locator('[data-home-catalog]');
+ await home.waitFor();
+ assert.equal(await home.locator('[data-home-product-id]').count(),51);
+ assert.equal(await home.locator('[data-home-catalog-domain]').count(),8);
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'home catalog overflow '+width);
+ }
+ for(const colorScheme of ['dark','light']){
+  await page.emulateMedia({colorScheme});
+  await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);
+  const result=await new AxeBuilder({page}).include('[data-home-catalog]').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  assert.equal(result.violations.length,0,'Home catalog axe '+colorScheme+' '+JSON.stringify(result.violations.map(v=>v.id)));
+ }
+ await home.locator('[data-home-product-id="marketplaceops"]').click();
+ await page.locator('[data-catalog-detail="marketplaceops"]').waitFor();
+ assert.equal(await page.getByRole('dialog').locator('a[href^="https://github.com/ops-universe/marketplaceOps"]').count(),0);
+ await page.keyboard.press('Escape');
+ await page.getByRole('dialog').waitFor({state:'hidden'});
+ await page.setViewportSize({width:1280,height:900});
  await page.goto(url);await page.locator('[data-product-id]').first().waitFor();
  await page.waitForFunction(()=>document.querySelectorAll('[data-product-id]').length===51);
  assert.equal(await page.locator('[data-catalog-domain]').count(),8);

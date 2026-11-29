@@ -44,7 +44,7 @@ export function Projects() {
  const renderCard=(p:Project)=><div key={p.meta.name} className="min-w-0" {...(p.meta.catalog?{'data-product-id':p.meta.catalog.id}:{})}><ProjectCard project={p} onOpen={openProject} className="h-full"/></div>;
  return <div className="container pb-16 pt-32 sm:pt-36" data-catalog-page>
   <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-   <SectionHeading as="h1" eyebrow="Product catalog" title="The complete Ops Universe.">51 products across eight AI engineering domains. Foundations, verified scope and public availability are separate from release readiness.</SectionHeading>
+   <SectionHeading as="h1" eyebrow="Product catalog" title="The complete Ops Universe.">{catalog.products.length} products across {catalog.categories.length} AI engineering domains. Foundations, verified scope and public availability are separate from release readiness.</SectionHeading>
    <DataSourceBadge loading={state.status==='loading'} source={state.data?.source} fetchedAt={state.data?.fetchedAt}/>
   </div>
   <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Catalog summary">
