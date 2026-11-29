@@ -6,12 +6,35 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ops-universe/ops-standards
+          ref: c2bd5e1a8f561328649da407df962a330ab3c5ad
+          path: integration-standards
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ops-universe/ops-ui
+          ref: 734f6485affea44e962a64d06fd7571ba48d43d7
+          path: integration-ui
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
           cache: npm
+      - name: Verify generated canonical product projection
+        run: node scripts/generate-catalog.mjs integration-standards/ops-catalog.json integration-ui/src/brand-data.mjs c2bd5e1a8f561328649da407df962a330ab3c5ad 734f6485affea44e962a64d06fd7571ba48d43d7 --check
       - run: npm ci
       - run: npm run build
+      - name: Verify catalog static content
+        run: node scripts/check-catalog-static.mjs
+      - name: Install locked shared browser test dependencies
+        working-directory: integration-ui
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Verify catalog browser behavior and accessibility
+        run: node scripts/check-catalog-browser.mjs integration-ui
