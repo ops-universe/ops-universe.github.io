@@ -12,7 +12,8 @@ try{
  let ready=false;for(let i=0;i<50;i++){try{if((await fetch(url)).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,200));}
  assert.ok(ready,'preview not ready');
  browser=await chromium.launch({headless:true});
- const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+ const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce',colorScheme:'dark'});
+ const page=await context.newPage();
  await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4173/')?route.continue():route.abort());
  await page.goto(url);await page.locator('[data-product-id]').first().waitFor();
  await page.waitForFunction(()=>document.querySelectorAll('[data-product-id]').length===51);
@@ -44,7 +45,12 @@ try{
   await page.setViewportSize({width,height:900});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'horizontal overflow '+width);
  }
- const result=await new AxeBuilder({page}).include('[data-catalog-page]').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
- assert.deepEqual(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
+ for(const colorScheme of ['dark','light']){
+  await page.emulateMedia({colorScheme});
+  await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);
+  const result=await new AxeBuilder({page}).include('[data-catalog-page]').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  if(result.violations.length)console.error(JSON.stringify({colorScheme,violations:result.violations.map(v=>({id:v.id,count:v.nodes.length,examples:v.nodes.slice(0,5).map(n=>({target:n.target,summary:n.failureSummary}))}))},null,2));
+  assert.equal(result.violations.length,0,'Catalog axe '+colorScheme);
+ }
  console.log('Catalog browser acceptance: search, domains, availability, detail navigation, link gating, mobile overflow and scoped axe');
 }finally{if(browser)await browser.close();server.kill('SIGTERM');}
