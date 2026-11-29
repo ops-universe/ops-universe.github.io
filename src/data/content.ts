@@ -95,7 +95,7 @@ export const timeline: Milestone[] = [
   {
     label: 'Planned',
     title: 'AI operations projects',
-    body: 'evalOps (evaluation), guardOps (governed actions) and deployOps (deployment workbench).',
+    body: 'The 51-product catalog defines eight domains. Seven existing scoped implementations and the scaffold expansion are distinct from public release.',
     state: 'next',
   },
 ];

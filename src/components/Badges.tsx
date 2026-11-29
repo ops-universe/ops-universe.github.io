@@ -7,6 +7,12 @@ import { LANGUAGE_COLORS } from '@/lib/projects';
 const STATUS: Record<ProjectStatus, { cls: string; Icon: typeof CircleDot }> = {
   Foundation: { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
   'In review': { cls: 'text-signal border-signal/40 bg-signal/10', Icon: GitPullRequest },
+  Scaffolded: { cls: 'text-signal border-signal/40 bg-signal/10', Icon: CircleDot },
+  'Verified scoped complete': { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
+  'In development': { cls: 'text-signal border-signal/40 bg-signal/10', Icon: GitPullRequest },
+  Implemented: { cls: 'text-signal border-signal/40 bg-signal/10', Icon: CircleDot },
+  'Developer Preview': { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
+  'Production ready': { cls: 'text-accent border-accent/40 bg-accent/10', Icon: CircleDot },
   Planned: { cls: 'text-warn border-warn/40 bg-warn/10', Icon: Hourglass },
 };
 
