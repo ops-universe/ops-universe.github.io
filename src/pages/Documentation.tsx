@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import { BookOpen, ArrowUpRight, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { catalog, catalogById, infrastructure } from '@/data/projects';
 import { guides, examples, additionalProjects } from '@/data/documentation';
+import evidenceData from '@/data/repository-evidence.generated.json';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 const entries = [
@@ -13,6 +14,8 @@ const entries = [
 ];
 const groups = [...new Set(entries.map(e => e.group))];
 type Section = [string, string];
+type RepositoryEvidence = {commit:string;date:string|null;files:{path:string;sha:string;url:string;excerpt:string}[]};
+const evidence = evidenceData.repositories as Record<string,RepositoryEvidence>;
 export function Documentation() {
   const { slug, productId, infraId } = useParams();
   const [query, setQuery] = useState('');
@@ -23,6 +26,8 @@ export function Documentation() {
   const additional = additionalProjects.find(p => p.name === slug);
   const title = additional?.name ?? product?.name ?? infra?.name ?? guide?.title ?? 'Documentation page not found';
   const intro = additional?.summary ?? product?.description ?? infra?.summary ?? guide?.intro ?? 'Choose a page from the documentation navigation.';
+  const sourceName = product?.repositoryUrl ? product.name : infra?.hasRepo ? infra.name : additional?.name;
+  const latest = sourceName ? evidence[sourceName] : undefined;
   const sections: Section[] = product ? [
     ['What it does', product.description + '. ' + product.vision],
     ['What we are implementing', product.scope.join('; ')],
@@ -60,12 +65,18 @@ export function Documentation() {
           <p className="mb-8 text-lg leading-relaxed text-muted">{intro}</p>
           <div className="mb-8 rounded-xl border border-line bg-surface p-4 text-sm leading-relaxed text-muted"><strong className="text-ink">Developer preview.</strong> Documentation describes intended capabilities and catalog-scoped evidence, not an assertion of production readiness or live integration.</div>
           {sections.map(([heading,body], i) => <section id={'section-' + i} key={heading} className="mb-9 scroll-mt-28"><h2 className="mb-3 text-2xl font-semibold text-ink">{heading}</h2><p className="leading-8 text-muted">{body}</p></section>)}
+          {sourceName && <section id="repository-updates" className="mb-9 scroll-mt-28">
+            <h2 className="mb-3 text-2xl font-semibold text-ink">Latest repository documentation</h2>
+            {latest ? <><p className="mb-4 text-sm text-muted">Default branch revision: <a className="break-all text-accent underline" href={'https://github.com/ops-universe/'+sourceName+'/commit/'+latest.commit}>{latest.commit.slice(0,12)}</a>{latest.date ? ' · '+latest.date.slice(0,10) : ''}. This is source evidence, not a release or acceptance decision.</p>
+            {latest.files.map(f => <details key={f.path} className="mb-3 rounded-lg border border-line p-3"><summary className="cursor-pointer break-all text-sm font-semibold">{f.path}</summary><a className="my-2 inline-block text-sm text-accent underline" href={f.url}>Read full file at this revision</a>{f.excerpt && <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded bg-elevated p-3 text-xs text-ink" tabIndex={0}>{f.excerpt}</pre>}</details>)}
+            {!latest.files.length && <p className="text-sm text-muted">No supported public documentation files found.</p>}</> : <p className="text-sm text-muted">No synchronized public source evidence is available in this build.</p>}
+          </section>}
           {product && <div className="mb-8 flex flex-wrap gap-4 text-sm text-accent">{product.repositoryUrl && <a href={product.repositoryUrl} className="inline-flex items-center gap-1 underline">Source repository <ArrowUpRight className="h-4 w-4"/></a>}{product.documentationUrl && <a href={product.documentationUrl} className="inline-flex items-center gap-1 underline">Implementation evidence <ArrowUpRight className="h-4 w-4"/></a>}{product.websiteUrl && <a href={product.websiteUrl} className="underline">Product website</a>}</div>}
           {guide?.id === 'overview' && <section className="mb-10"><h2 className="mb-4 text-2xl font-semibold">Explore the ecosystem</h2><div className="grid gap-3 sm:grid-cols-2">{groups.filter(g => g !== 'Get started').map(g => <Link key={g} to={entries.find(e => e.group === g)?.to ?? '/docs'} className="rounded-xl border border-line p-4 hover:border-accent"><strong>{g}</strong><p className="mt-2 text-sm text-muted">{entries.filter(e => e.group === g).length} documentation pages</p></Link>)}</div><p className="mt-5 text-sm text-muted">Additional projects outside the canonical catalog are described separately; their maturity is not inferred from the canonical registry.</p></section>}
           <div className="flex flex-wrap justify-between gap-4 border-t border-line pt-6">{idx > 0 && <Link className="flex items-center gap-2 text-sm text-accent" to={entries[idx-1]!.to}><ChevronLeft className="h-4 w-4"/> {entries[idx-1]!.title}</Link>}{idx >= 0 && idx < entries.length-1 && <Link className="ml-auto flex items-center gap-2 text-sm text-accent" to={entries[idx+1]!.to}>{entries[idx+1]!.title} <ChevronRight className="h-4 w-4"/></Link>}</div>
           <Link to="/projects" className="mt-8 inline-block text-sm text-accent underline">Explore the product catalog</Link>
         </article>
-        <aside className="sticky top-24 hidden border-l border-line pl-4 xl:block"><h2 className="mb-4 text-sm font-semibold">On this page</h2><nav aria-label="On this page">{sections.map(([heading],i) => <a key={heading} href={'#section-' + i} className="mb-3 block text-sm text-muted hover:text-accent">{heading}</a>)}</nav></aside>
+        <aside className="sticky top-24 hidden border-l border-line pl-4 xl:block"><h2 className="mb-4 text-sm font-semibold">On this page</h2><nav aria-label="On this page">{sections.map(([heading],i) => <a key={heading} href={'#section-' + i} className="mb-3 block text-sm text-muted hover:text-accent">{heading}</a>)}{sourceName && <a href="#repository-updates" className="mb-3 block text-sm text-muted hover:text-accent">Latest repository documentation</a>}</nav></aside>
       </div>
     </div>
   );
