@@ -30,14 +30,14 @@ export function Documentation() {
     ['For organisations', 'A shared, reviewed approach to ' + product.description.toLowerCase() + ' can reduce duplication and support consistent engineering controls across teams. Validate operational outcomes before adoption.'],
     ['Example use case', examples[product.id] ?? 'Review the scoped repository examples.'],
     ['Contracts and dependencies', product.contracts.map(c => c.name + ' (' + c.status + '): ' + c.description).join(' ') + ' Mandatory: ' + (product.dependencies.mandatory.map(id => catalogById.get(id)?.name ?? id).join(', ') || 'None listed') + '. Optional: ' + (product.dependencies.optional.map(id => catalogById.get(id)?.name ?? id).join(', ') || 'None listed') + '.'],
-    ['Limitations and maturity', product.nonGoals.join('; ') + '. Catalog maturity: ' + product.maturity + '. Availability: ' + product.availability + '. Public release authorized: ' + (product.releaseAuthorized ? 'Yes' : 'No') + '.'],
+    ['Limitations and maturity', product.nonGoals.join('; ') + '. Evidence: ' + product.evidence + '. Catalog maturity: ' + product.maturity + '. Availability: ' + product.availability + '. Public release authorized: ' + (product.releaseAuthorized ? 'Yes' : 'No') + '.'],
     ['Roadmap', product.phases.join(' → ')]
   ] : infra ? [
     ['What it does', infra.summary],
     ['Capabilities', infra.highlights.join('; ')],
     ['Getting started', infra.contribute],
     ['Evidence', infra.source]
-  ] : additional ? [['Purpose', additional.title], ['Intended capability', additional.summary], ['Maturity', 'Outside the pinned canonical product catalog. Consult the project repository for current evidence.']] : guide ? guide.sections.map(s => [s[0] ?? '', s[1] ?? '']) : [];
+  ] : additional ? [['Purpose', additional.title], ['Intended capability', additional.summary], ['Maturity', 'Outside the pinned canonical product catalog. Consult the project repository for current evidence.']] : guide ? guide.sections.map((s): Section => [s[0] ?? '', s[1] ?? '']) : [];
   const currentPath = additional ? '/docs/' + additional.name : product ? '/docs/products/' + product.id : infra ? '/docs/infrastructure/' + infra.name : guide && guide.id !== 'overview' ? '/docs/' + guide.id : '/docs';
   const idx = entries.findIndex(e => e.to === currentPath);
   const filtered = entries.filter(e => (e.title + ' ' + e.description + ' ' + e.group).toLowerCase().includes(query.trim().toLowerCase()));
@@ -55,7 +55,7 @@ export function Documentation() {
           </nav>
         </aside>
         <article className="min-w-0 max-w-3xl">
-          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">{product?.category ?? (infra ? 'Shared infrastructure' : 'Get started')}</p>
+          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">{product?.category ?? (infra ? 'Shared infrastructure' : additional ? 'Additional projects' : 'Get started')}</p>
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
           <p className="mb-8 text-lg leading-relaxed text-muted">{intro}</p>
           <div className="mb-8 rounded-xl border border-line bg-surface p-4 text-sm leading-relaxed text-muted"><strong className="text-ink">Developer preview.</strong> Documentation describes intended capabilities and catalog-scoped evidence, not an assertion of production readiness or live integration.</div>
