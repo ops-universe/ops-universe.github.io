@@ -17,6 +17,7 @@ assert.equal(new Set(currentRoutes).size,currentRoutes.length);
 assert.ok(routes.filter(p=>p!=='/404').every(p=>currentRoutes.includes(p)),'Existing routes must remain');
 const docsRoutes=currentRoutes.filter(p=>p==='/docs'||p.startsWith('/docs/'));
 assert.ok(docsRoutes.length>0,'Documentation routes missing');
+assert.ok(docsRoutes.includes('/docs/real-world-ai-applications'),'Industry applications guide missing');
 const file=p=>p==='/'?'index.html':p.slice(1)+'.html';
 const data=JSON.parse(readFileSync('src/data/catalog.generated.json','utf8'));
 const server=(cwd,port)=>spawn(process.execPath,[resolve(cwd,'node_modules/vite/bin/vite.js'),'preview','--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd,stdio:'inherit'});
@@ -105,6 +106,7 @@ try{
  for(const p of docsRoutes){
   const html=readFileSync(resolve('dist',file(p)),'utf8');
   const parsed=await page.evaluate(snapshot,html);
+  check(!/supplier onboarding|SKU mappings|SOP[- ]?Co[- ]?Pilot/i.test(parsed.text??''),'Retired personal example '+p);
   check(parsed.headings.filter(x=>x[0]==='H1').length===1,'Documentation heading '+p);
   check(parsed.text?.includes('Developer preview.'),'Documentation maturity notice '+p);
   check(parsed.seo.some(x=>x.includes('https://ops-universe.github.io'+p+'"')),'Documentation canonical '+p);
@@ -113,7 +115,7 @@ try{
  for(const palette of palettes)for(const mode of modes){
   await page.goto('http://127.0.0.1:4173/');
   await page.evaluate(({palette,mode})=>{localStorage.setItem('ou-palette',palette);localStorage.setItem('ou-theme',mode);},{palette,mode});
-  for(const p of ['/docs','/docs/products/evalops','/docs/organisations']){
+  for(const p of ['/docs','/docs/products/evalops','/docs/organisations','/docs/real-world-ai-applications']){
    await load(page,4173,p);
    await page.waitForFunction(({palette,mode})=>document.documentElement.dataset.theme===mode&&document.documentElement.dataset.palette===palette,{palette,mode});
    for(const width of widths){
@@ -131,7 +133,7 @@ try{
  await page.getByRole('navigation',{name:'Documentation',exact:true}).getByRole('link',{name:'evalOps',exact:true}).click();
  await page.waitForURL('**/docs/products/evalops');
  await page.getByRole('heading',{name:'evalOps',exact:true}).waitFor();
- report.documentation={staticRoutes:docsRoutes.length,responsiveCases:palettes.length*modes.length*3*widths.length,search:true};
+ report.documentation={staticRoutes:docsRoutes.length,responsiveCases:palettes.length*modes.length*4*widths.length,search:true};
  // All canonical detail states and link gates; compare each content signature.
  await Promise.all([page.setViewportSize({width:390,height:900}),old.setViewportSize({width:390,height:900})]);
  for(const p of data.products){
