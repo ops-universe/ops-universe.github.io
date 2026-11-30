@@ -43,7 +43,8 @@ export function Header({ onSearch }: { onSearch: () => void }) {
     };
   }, [open]);
 
-  const tucked = hidden && !open && !reduce;
+  const isDocs = pathname === '/docs' || pathname.startsWith('/docs/');
+  const tucked = hidden && !open && !reduce && !isDocs;
 
   return (
     <>
@@ -51,7 +52,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
         {open && (
           <motion.div
             key="scrim"
-            className="fixed inset-0 z-40 bg-bg/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-bg/50 backdrop-blur-sm xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -73,7 +74,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
             scrolled || open ? 'bg-surface/75' : 'bg-surface/45 shadow-none',
           )}
           initial={false}
-          animate={{ maxWidth: scrolled && !open ? 1080 : 1288 }}
+          animate={{ maxWidth: scrolled && !open && !isDocs ? 1200 : 1288 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
           <motion.div
@@ -86,7 +87,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               <Logo />
             </Link>
 
-            <nav aria-label="Primary" className="hidden lg:block">
+            <nav aria-label="Primary" className="hidden xl:block">
               <ul className="flex items-center gap-0.5 rounded-full border border-line/70 bg-elevated/40 p-1" onPointerLeave={() => setHovered(null)}>
                 {nav.map((item) => (
                   <li key={item.to} onPointerEnter={() => setHovered(item.to)}>
@@ -138,7 +139,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
                 href={site.links.github}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group hidden h-10 items-center gap-2 rounded-full bg-primary pl-3.5 pr-2 text-sm font-semibold text-primary-ink shadow-float transition-transform hover:-translate-y-0.5 lg:inline-flex"
+                className="group hidden h-10 items-center gap-2 rounded-full bg-primary pl-3.5 pr-2 text-sm font-semibold text-primary-ink shadow-float transition-transform hover:-translate-y-0.5 xl:inline-flex"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 GitHub
@@ -150,7 +151,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               <button
                 type="button"
                 onClick={() => setOpen((o) => !o)}
-                className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-ink lg:hidden"
+                className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-ink xl:hidden"
                 aria-controls="mobile-menu"
                 aria-expanded={open}
                 aria-label={open ? 'Close menu' : 'Open menu'}
@@ -169,7 +170,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               <motion.nav
                 id="mobile-menu"
                 aria-label="Mobile"
-                className="overflow-hidden lg:hidden"
+                className="overflow-hidden xl:hidden"
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
