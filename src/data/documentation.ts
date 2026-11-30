@@ -98,4 +98,4 @@ export const examples: Record<string,string> = {
  multimodalops:'Compose typed product images, descriptions and audio inputs.'
 };
 
-export const docsPaths = ['/docs', ...guides.map(g => '/docs/' + g.id), ...catalog.products.map(p => '/docs/products/' + p.id), ...infrastructure.map(p => '/docs/infrastructure/' + p.name)];
+export const docsPaths = ['/docs', ...guides.filter(g => g.id !== 'overview').map(g => '/docs/' + g.id), ...catalog.products.map(p => '/docs/products/' + p.id), ...infrastructure.map(p => '/docs/infrastructure/' + p.name)];
