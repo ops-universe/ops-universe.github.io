@@ -26,7 +26,8 @@ for(const r of repos.sort((a,b)=>a.name.localeCompare(b.name))){
  for(const path of paths){
   const f=await api(root+'/contents/'+path+'?ref='+commit.sha,true);
   if(!f||f.type!=='file'||! /^[a-f0-9]{40}$/.test(f.sha))continue;
-  files.push({path,sha:f.sha,url:'https://github.com/ops-universe/'+r.name+'/blob/'+commit.sha+'/'+path});
+  const text=f.encoding==='base64'&&typeof f.content==='string'&&f.size<=262144?Buffer.from(f.content,'base64').toString('utf8'):'';
+  files.push({path,sha:f.sha,excerpt:text.slice(0,12000),url:'https://github.com/ops-universe/'+r.name+'/blob/'+commit.sha+'/'+path});
  }
  records[r.name]={commit:commit.sha,date:commit.commit?.committer?.date??null,files};
 }
