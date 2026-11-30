@@ -98,4 +98,6 @@ export const examples: Record<string,string> = {
  multimodalops:'Compose typed product images, descriptions and audio inputs.'
 };
 
-export const docsPaths = ['/docs', ...guides.filter(g => g.id !== 'overview').map(g => '/docs/' + g.id), ...catalog.products.map(p => '/docs/products/' + p.id), ...infrastructure.map(p => '/docs/infrastructure/' + p.name)];
+export const additionalProjects = [{"name":"automationOps","title":"Recurring automation and deterministic scheduling","summary":"Reduce unnecessary model calls by separating scheduled execution and deterministic tasks from model-assisted decisions. Verify the repository’s actual scheduler and adapters before use."},{"name":"blogOps","title":"Editorial automation","summary":"Coordinate article preparation, validation and publishing workflows. Use reviewed sources and explicit publication controls; do not infer autonomous publishing readiness."}];
+
+export const docsPaths = ['/docs', ...guides.filter(g => g.id !== 'overview').map(g => '/docs/' + g.id), ...catalog.products.map(p => '/docs/products/' + p.id), ...infrastructure.map(p => '/docs/infrastructure/' + p.name), ...additionalProjects.map(p => '/docs/' + p.name)];
