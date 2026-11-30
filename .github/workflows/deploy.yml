@@ -31,7 +31,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          node scripts/sync-repository-evidence.mjs
+          node scripts/sync-repository-evidence.mjs --probe
           node --input-type=module <<'JS'
           import {readFileSync,appendFileSync} from 'node:fs';
           const current=JSON.parse(readFileSync('public/repository-sync.json','utf8'));
@@ -65,6 +65,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Collect updated repository documentation
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-repository-evidence.mjs --collect
       - name: Verify generated canonical product projection
         if: steps.sync.outputs.changed == 'true'
         run: node scripts/generate-catalog.mjs integration-standards/ops-catalog.json integration-ui/src/brand-data.mjs c2bd5e1a8f561328649da407df962a330ab3c5ad 734f6485affea44e962a64d06fd7571ba48d43d7 --check
