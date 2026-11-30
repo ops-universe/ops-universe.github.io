@@ -3,6 +3,8 @@ import { ArrowRight, BookOpen, CornerDownLeft, FileText, FolderGit2, Search } fr
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { projects } from '@/data/projects';
+import { guides } from '@/data/documentation';
+import { catalog } from '@/data/projects';
 import { posts } from '@/data/posts';
 import { nav } from '@/lib/site';
 import { cn } from '@/lib/cn';
@@ -18,6 +20,8 @@ interface Item {
 const ITEMS: Item[] = [
   ...nav.map((n) => ({ id: `page:${n.to}`, label: n.label, hint: n.to, to: n.to, group: 'Pages' as const })),
   ...projects.map((p) => ({ id: `proj:${p.name}`, label: p.name, hint: p.summary, to: `/projects?open=${encodeURIComponent(p.name)}`, group: 'Projects' as const })),
+  ...guides.filter(g => g.id !== 'overview').map(g => ({ id: 'doc:' + g.id, label: g.title, hint: g.intro, to: '/docs/' + g.id, group: 'Pages' as const })),
+  ...catalog.products.map(p => ({ id: 'doc:' + p.id, label: p.name + ' documentation', hint: p.description, to: '/docs/products/' + p.id, group: 'Pages' as const })),
   ...posts.map((p) => ({ id: `post:${p.slug}`, label: p.title, hint: p.tags.join(' · '), to: `/blog/${p.slug}`, group: 'Insights' as const })),
 ];
 

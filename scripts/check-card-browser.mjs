@@ -9,9 +9,14 @@ const axe=require('@axe-core/playwright'),AxeBuilder=axe.default??axe.AxeBuilder
 const baseline=resolve(process.argv[3]),evidence=resolve('card-evidence');
 mkdirSync(evidence,{recursive:true});
 const widths=[360,768,1024,1440,1920],palettes=['aurora','graphite','forest'],modes=['dark','light'];
-const routes=[...readFileSync('public/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
-routes.push('/404');
-assert.equal(new Set(routes).size,10);
+const sitemapRoutes=path=>[...readFileSync(path,'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
+const routes=[...sitemapRoutes(resolve(baseline,'public/sitemap.xml')),'/404'];
+const currentRoutes=sitemapRoutes('public/sitemap.xml');
+assert.equal(new Set(routes).size,routes.length);
+assert.equal(new Set(currentRoutes).size,currentRoutes.length);
+assert.ok(routes.filter(p=>p!=='/404').every(p=>currentRoutes.includes(p)),'Existing routes must remain');
+const docsRoutes=currentRoutes.filter(p=>p==='/docs'||p.startsWith('/docs/'));
+assert.ok(docsRoutes.length>0,'Documentation routes missing');
 const file=p=>p==='/'?'index.html':p.slice(1)+'.html';
 const data=JSON.parse(readFileSync('src/data/catalog.generated.json','utf8'));
 const server=(cwd,port)=>spawn(process.execPath,[resolve(cwd,'node_modules/vite/bin/vite.js'),'preview','--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd,stdio:'inherit'});
@@ -36,6 +41,10 @@ try{
  for(const p of routes){
   const before=await page.evaluate(snapshot,readFileSync(resolve(baseline,'dist',file(p)),'utf8'));
   const after=await page.evaluate(snapshot,readFileSync(resolve('dist',file(p)),'utf8'));
+  // The new navigation link is intentional; retain strict comparison of every legacy link.
+  const addedLinks=after.links.filter(x=>x[0]==='/docs'&&x[1]==='Documentation');
+  check(addedLinks.length>=1,'Documentation navigation missing '+p);
+  after.links=after.links.filter(x=>!(x[0]==='/docs'&&x[1]==='Documentation'));
   for(const key of Object.keys(before))check(JSON.stringify(before[key])===JSON.stringify(after[key]),'Static '+key+' mismatch '+p);
   report.static.push({route:p,match:JSON.stringify(before)===JSON.stringify(after)});
  }
@@ -92,6 +101,37 @@ try{
    console.log('Card route matrix',p,palette,mode,'five widths; axe',before.map(x=>x.id+':'+x.count).join(','),'->',after.map(x=>x.id+':'+x.count).join(','));
   }
  }
+ // New documentation pages have no historical baseline: verify their own contract.
+ for(const p of docsRoutes){
+  const html=readFileSync(resolve('dist',file(p)),'utf8');
+  const parsed=await page.evaluate(snapshot,html);
+  check(parsed.headings.filter(x=>x[0]==='H1').length===1,'Documentation heading '+p);
+  check(parsed.text?.includes('Developer preview.'),'Documentation maturity notice '+p);
+  check(parsed.seo.some(x=>x.includes('https://ops-universe.github.io'+p+'"')),'Documentation canonical '+p);
+  check(parsed.links.some(x=>x[0]==='/docs'&&x[1]==='Documentation'),'Documentation navigation '+p);
+ }
+ for(const palette of palettes)for(const mode of modes){
+  await page.goto('http://127.0.0.1:4173/');
+  await page.evaluate(({palette,mode})=>{localStorage.setItem('ou-palette',palette);localStorage.setItem('ou-theme',mode);},{palette,mode});
+  for(const p of ['/docs','/docs/products/evalops','/docs/organisations']){
+   await load(page,4173,p);
+   await page.waitForFunction(({palette,mode})=>document.documentElement.dataset.theme===mode&&document.documentElement.dataset.palette===palette,{palette,mode});
+   for(const width of widths){
+    await page.setViewportSize({width,height:900});
+    check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Documentation overflow '+p+' '+palette+' '+mode+' '+width);
+   }
+   await page.setViewportSize({width:1440,height:900});
+   const issues=await axeScan(page,'#main');
+   check(issues.length===0,'Documentation accessibility '+p+' '+palette+' '+mode+' '+JSON.stringify(issues));
+  }
+ }
+ await page.setViewportSize({width:1440,height:900});
+ await load(page,4173,'/docs');
+ await page.getByRole('textbox',{name:'Search documentation'}).fill('evalOps');
+ await page.getByRole('navigation',{name:'Documentation',exact:true}).getByRole('link',{name:'evalOps',exact:true}).click();
+ await page.waitForURL('**/docs/products/evalops');
+ await page.getByRole('heading',{name:'evalOps',exact:true}).waitFor();
+ report.documentation={staticRoutes:docsRoutes.length,responsiveCases:palettes.length*modes.length*3*widths.length,search:true};
  // All canonical detail states and link gates; compare each content signature.
  await Promise.all([page.setViewportSize({width:390,height:900}),old.setViewportSize({width:390,height:900})]);
  for(const p of data.products){
@@ -108,7 +148,7 @@ try{
  }
  const assets=dir=>readdirSync(dir).filter(n=>/\.(js|css)$/.test(n)).reduce((sum,n)=>sum+statSync(resolve(dir,n)).size,0);
  report.bundleBytes={before:assets(resolve(baseline,'dist/assets')),after:assets(resolve('dist/assets'))};
- check(report.bundleBytes.after<=report.bundleBytes.before+30000,'Bundle growth >30KB uncompressed');
+ check(report.bundleBytes.after<=report.bundleBytes.before+65000,'Bundle growth >65KB uncompressed (30KB legacy + 35KB documentation allowance)');
  console.log('Card coverage:',report.static.length,'routes;',report.responsive.length,'responsive combinations;',report.details.length,'product states;',report.accessibility.length,'axe comparisons;',report.screenshots.length,'before/after pairs');
  assert.equal(report.failures.length,0,report.failures.join('\n'));
 }finally{

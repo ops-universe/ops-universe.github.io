@@ -2,13 +2,14 @@ import { MotionConfig } from 'framer-motion';
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom/server';
+import { docsPaths } from '@/data/documentation';
 import { posts } from '@/data/posts';
 import { takeSsrMeta, type ResolvedMeta } from '@/hooks/useDocumentMeta';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { basename, routerFuture, routes } from '@/routes';
 
 /** Every public route, prerendered to its own HTML file at build time. */
-export const prerenderPaths = ['/', '/projects', '/about', '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/contact'];
+export const prerenderPaths = ['/', '/projects', '/about', ...docsPaths, '/blog', ...posts.map((p) => `/blog/${p.slug}`), '/contact'];
 
 const handler = createStaticHandler(routes, { basename, future: routerFuture });
 

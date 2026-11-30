@@ -28,6 +28,7 @@ export const nav = [
   { to: '/', label: 'Home' },
   { to: '/projects', label: 'Catalog' },
   { to: '/about', label: 'About' },
+  { to: '/docs', label: 'Documentation' },
   { to: '/blog', label: 'Insights' },
   { to: '/contact', label: 'Get involved' },
 ] as const;
