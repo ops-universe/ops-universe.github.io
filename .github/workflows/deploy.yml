@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '0 6 * * *' # refresh the GitHub data snapshot daily
+    - cron: '23 * * * *' # coalesce public default-branch changes hourly
 
 permissions:
   contents: read
@@ -14,47 +14,91 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
     steps:
-      - uses: actions/checkout@v7
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: node --test scripts/sync-repository-evidence.test.mjs
+      - name: Synchronize public repository documentation and detect changes
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node scripts/sync-repository-evidence.mjs --probe
+          node --input-type=module <<'JS'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const current=JSON.parse(readFileSync('public/repository-sync.json','utf8'));
+          let changed=true;
+          if(process.env.EVENT_NAME==='schedule'){
+            try {
+              const r=await fetch('https://ops-universe.github.io/repository-sync.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+              if(r.ok){const old=await r.json();changed=old.digest!==current.digest;}
+            }catch { /* missing or unavailable deployed marker: rebuild */ }
+            if(new Date().getUTCHours()===6)changed=true;
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT,'changed='+changed+'\n');
+          console.log('Deployment required:',changed);
+          JS
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.sync.outputs.changed == 'true'
         with:
           repository: ops-universe/ops-standards
           ref: c2bd5e1a8f561328649da407df962a330ab3c5ad
           path: integration-standards
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.sync.outputs.changed == 'true'
         with:
           repository: ops-universe/ops-ui
           ref: 734f6485affea44e962a64d06fd7571ba48d43d7
           path: integration-ui
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.sync.outputs.changed == 'true'
         with:
           node-version: 22
           cache: npm
-      - name: Verify generated canonical product projection
-        run: node scripts/generate-catalog.mjs integration-standards/ops-catalog.json integration-ui/src/brand-data.mjs c2bd5e1a8f561328649da407df962a330ab3c5ad 734f6485affea44e962a64d06fd7571ba48d43d7 --check
-      - run: npm ci
-      # The token is used server-side by the Node snapshot script only.
-      - run: npm run snapshot
+      - name: Collect updated repository documentation
+        if: steps.sync.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: npm run build
+        run: node scripts/sync-repository-evidence.mjs --collect
+      - name: Verify generated canonical product projection
+        if: steps.sync.outputs.changed == 'true'
+        run: node scripts/generate-catalog.mjs integration-standards/ops-catalog.json integration-ui/src/brand-data.mjs c2bd5e1a8f561328649da407df962a330ab3c5ad 734f6485affea44e962a64d06fd7571ba48d43d7 --check
+      - if: steps.sync.outputs.changed == 'true'
+        run: npm ci
+      # The token is used server-side by the Node snapshot script only.
+      - if: steps.sync.outputs.changed == 'true'
+        run: npm run snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.sync.outputs.changed == 'true'
+        run: npm run build
         env:
           BASE_PATH: /
           VITE_SITE_URL: https://ops-universe.github.io
-      - run: node scripts/check-catalog-static.mjs
+      - if: steps.sync.outputs.changed == 'true'
+        run: node scripts/check-catalog-static.mjs
       - uses: actions/upload-pages-artifact@v5
+        if: steps.sync.outputs.changed == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -27,6 +27,7 @@ jobs:
           cache: npm
       - name: Verify generated canonical product projection
         run: node scripts/generate-catalog.mjs integration-standards/ops-catalog.json integration-ui/src/brand-data.mjs c2bd5e1a8f561328649da407df962a330ab3c5ad 734f6485affea44e962a64d06fd7571ba48d43d7 --check
+      - run: node --test scripts/sync-repository-evidence.test.mjs
       - run: npm ci
       - run: npm run build
       - name: Verify catalog static content
